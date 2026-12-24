@@ -1,0 +1,759 @@
+\pdfgentounicode=1
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,longtable}
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Bose-Einstein Condensation and Neutral Equilibrium Uniqueness in the Simple Cubic Hard-Core Bose Gas in a Uniform Field},
+  pdfauthor={Yitzchak Shmalo}
+}
+\usepackage[capitalise,nameinlink]{cleveref}
+\emergencystretch=2em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\1}{\mathbf{1}}
+
+\title{Bose--Einstein condensation and neutral equilibrium uniqueness\\ in the simple cubic hard-core Bose gas in a uniform field}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\pagestyle{plain}
+
+\begin{abstract}
+We prove off-diagonal long-range order (Bose--Einstein condensation) in the nearest-neighbor hard-core Bose gas on the three-dimensional simple cubic torus $(\Z/L\Z)^3$ throughout the entire non-saturated uniform chemical-potential interval $|\mu|<6t$ at positive temperature $0\le k_B T_{\mathrm{phys}}/t\le 0.015\,((6-|\mu|/t)/12)^{4/5}$, including both odd and even side lengths $L\ge 3$, together with strict density shift away from half filling and spontaneous $U(1)$ symmetry breaking in the quasiaverage sense. The proof combines a new two-copy thermal current inequality that retains negative spectral transition frequencies, a free-boson kinetic entropy bound, folded density-covariance control, spatial reflection monotonicity, and a self-contained exact integer-arithmetic upper sum on $[0,\pi]^3$ for minority fillings $r>1/8$.
+
+Without any numerical certificate, purely analytic proofs establish the same uniform-field condensation for $5.88\le |\mu|/t<6$ and establish asymptotically complete minority condensation $m/r\to 1$ at prescribed grand canonical minority filling $r\le 10^{-6}$ up to the three-dimensional ideal-gas thermal scale $T\le r^{2/3}$ (with $T=o(r^{2/3})$ for completeness). Combining these analytic regimes ($r\le 1/8$) with the exact integer-arithmetic certificate on $1/8<r\le 1/2$ gives condensation at every prescribed minority filling $0<r\le 1/2$ for $0<T\le 0.004\,r^{2/3}$. Furthermore, in all dimensions $d\ge 2$, at any finite uniform field and any temperature $T\ge 0$, we prove via a short-time imaginary-time Duhamel sign comparison and extremal spatial averaging that all translation-invariant equilibrium states agree on every local number-conserving observable and that the infinite-volume free energy per site is continuously differentiable in the field. A buffered canonical trial state transfers the positive-temperature off-diagonal long-range order to every fixed canonical filling $q\in(0,1)$ in dimension three. We also record a conditional finite-volume moment certification bound and an experimental detection forecast for three-dimensional metastable-helium optical-lattice time-of-flight measurements.
+\end{abstract}
+
+\noindent\textbf{2020 Mathematics Subject Classification:} Primary 82B10; Secondary 82B20, 82B26, 81V70.\\
+\textbf{Keywords:} Hard-core Bose gas, Bose--Einstein condensation, off-diagonal long-range order, quantum XY model in a longitudinal field, thermal current inequality, canonical ensemble, equilibrium uniqueness, optical lattices.
+
+\section{Introduction, model, and main results}\label{sec:intro}
+
+\subsection{The simple cubic hard-core Bose gas}\label{sec:model}
+\leavevmode\phantomsection\label{nt:torus}Fix an integer side length $L\ge 3$ (odd or even) and let $\Lambda:=(\Z/L\Z)^3$ be the three-dimensional simple cubic torus of volume $V:=L^3$. Attach a two-dimensional hard-core Hilbert space $\C^2=\Span\{|0\rangle,|1\rangle\}$ to each site $x\in\Lambda$, with creation, annihilation, and occupation operators
+\[
+b_x:=|0\rangle\langle 1|,\qquad b_x^\dagger:=|1\rangle\langle 0|,\qquad n_x:=b_x^\dagger b_x=|1\rangle\langle 1|,\qquad Z_x:=1-2n_x,
+\]
+\leavevmode\phantomsection\label{nt:ops}acting on site $x$ and as the identity elsewhere. Let $N:=\sum_{x\in\Lambda} n_x$ be the total particle number. Each undirected nearest-neighbor edge $\langle xy\rangle$ of $\Lambda$ appears once in the grand canonical Hamiltonian
+\begin{equation}\label{eq:Hphys}
+H_{\mathrm{phys}} := -t\sum_{\langle xy\rangle}(b_x^\dagger b_y + b_y^\dagger b_x) - \mu\sum_{x\in\Lambda} n_x,\qquad t>0,\quad \mu\in\R.
+\end{equation}
+\leavevmode\phantomsection\label{nt:Tparams}Write $T:=k_B T_{\mathrm{phys}}/t\ge 0$ for the dimensionless temperature (and $\beta:=1/T$ when $T>0$). For $T>0$, expectation values $\langle\cdot\rangle$ denote the grand canonical Gibbs state $\Tr(\cdot\, e^{-\beta H_{\mathrm{phys}}/t})/\Tr(e^{-\beta H_{\mathrm{phys}}/t})$ with no symmetry-breaking source; at $T=0$, $\langle\cdot\rangle$ denotes the normalized orthogonal projection onto the ground eigenspace at each finite volume. Define the minority filling, the zero-momentum occupation per site, and the field-distance parameter by
+\begin{equation}\label{eq:rm_def}
+r_L:=\min(\langle n_0\rangle, 1-\langle n_0\rangle),\qquad
+m_L:=\frac{1}{V^2}\sum_{x,y\in\Lambda}\langle b_x^\dagger b_y\rangle,\qquad
+s:=\frac{6-|\mu|/t}{12}.
+\end{equation}
+Note that the single-particle cubic hopping band bottom is $-6t$, so $|\mu|<6t$ corresponds precisely to $0<s\le 1/2$, while $|\mu|\ge 6t$ is the trivial vacuum or full-filling saturation regime at $T=0$.
+
+\subsection{Main theorems}\label{sec:mainthms}
+All theorems below are self-contained and assume no external unrefereed result. The compact intermediate-filling range $1/8<r\le 1/2$ in \cref{thm:main}, \cref{cor:prescribed}, and \cref{thm:canonical} uses the finite exact integer-arithmetic calculation specified in \cref{sec:cert} and verified in \texttt{code/certificate.py}; \cref{thm:analytic_sat}, \cref{thm:dilute}, and \cref{thm:uniqueness} require no computer calculation.
+
+\begin{theorem}[Uniform-field Bose--Einstein condensation at positive temperature]\label{thm:main}
+Fix $|\mu|<6t$ and $0\le T\le 0.015\,s^{4/5}$, where $s=(6-|\mu|/t)/12$. Along every subsequence of volumes $L\to\infty$ (allowing both odd and even $L$) on which $(r_L,m_L)\to(r,m)$,
+\begin{equation}\label{eq:thm1_bounds}
+r\ge 0.49\,s,\qquad m\ge 0.004\,r.
+\end{equation}
+Every infinite-volume local limit along such a subsequence satisfies the direction-independent off-diagonal long-range order limit
+\begin{equation}\label{eq:odlro_limit}
+\lim_{|x|\to\infty}\langle b_0^\dagger b_x\rangle = m.
+\end{equation}
+Moreover, spontaneous $U(1)$ symmetry breaking holds in the quasiaverage sense with limiting order parameter $\ge 0.008\,r$, and for $\mu\neq 0$ the limiting filling lies strictly on the side of $1/2$ selected by $\mu$ (specifically $r\le 1/2 - (|\mu|/t)c^2/48$ with $c=0.003$).
+\end{theorem}
+
+The next two theorems avoid the finite integer certificate completely and resolve the near-saturation and dilute regimes by pure analysis, reaching the three-dimensional ideal-gas temperature exponent $T\propto r^{2/3}$.
+
+\begin{theorem}[Purely analytic condensation near saturation]\label{thm:analytic_sat}
+All conclusions of \cref{thm:main} hold without any finite numerical certificate for $5.88\le |\mu|/t<6$. Furthermore, as $s\downarrow 0$ within the temperature window $0\le T\le 0.015\,s^{4/5}$, the minority zero-mode fraction $m/r\to 1$ uniformly over all limiting pairs $(r,m)$.
+\end{theorem}
+
+\begin{theorem}[Purely analytic prescribed-mean condensation at dilute thermal scale]\label{thm:dilute}
+Fix $0<r\le 10^{-6}$ and $0\le T\le r^{2/3}$. Allow arbitrary sequences of uniform fields of the minority-particle sign $u_L\ge 0$ whose grand canonical densities tend to $r$. Then every limiting pair $(r,m)$ satisfies
+\[
+m\ge 0.04\,r,
+\]
+and the pointwise limit~\eqref{eq:odlro_limit} holds. More generally, in the successive limits $L\to\infty$ followed by $r\downarrow 0$ with $T=o(r^{2/3})$, one has $m/r\to 1$. The same holds for holes by particle--hole conjugation. At every $T>0$ and every target $r\in(0,10^{-6}]$, there exists an exact sequence of fields $u_L$ achieving mean density $r$ at each finite size.
+\end{theorem}
+
+\begin{corollary}[Single sufficient temperature at every prescribed filling]\label{cor:prescribed}
+At every prescribed limiting minority mean $0<r\le 1/2$ and every reduced temperature
+\[
+0<T\le 0.004\,r^{2/3},
+\]
+there exist grand canonical uniform fields achieving mean minority density $r$ at each finite size. Every sequence of fields whose densities converge to $r$ satisfies $m\ge 0.004\,r$ and the pointwise limit~\eqref{eq:odlro_limit} along every convergent subsequence. The same holds at $T=0$ for any sequence of fields with limiting minority density $r$.
+\end{corollary}
+
+In the canonical ensemble (fixed particle number), the single-copy sector projection does not commute with the two-copy rung mixing used in \cref{sec:current}. We bridge the ensembles via a general equilibrium uniqueness theorem valid in all dimensions $d\ge 2$ and at all temperatures $T\ge 0$.
+
+\begin{theorem}[Neutral equilibrium uniqueness and $C^1$ free energy in $d\ge 2$]\label{thm:uniqueness}
+Consider the nearest-neighbor hard-core Bose gas on $\Z^d$ with $d\ge 2$, unit hopping, any finite real chemical potential field $u$ multiplying $N$, and any temperature $T\ge 0$. Then all translation-invariant states minimizing the specific free energy agree on every local observable commuting with total particle number, and their neutral occupation-basis matrix elements are real. In particular, the infinite-volume free energy per site $f(u)$ is continuously differentiable in $u$.
+\end{theorem}
+
+\begin{theorem}[Canonical fixed-filling Bose--Einstein condensation]\label{thm:canonical}
+Consider the nearest-neighbor periodic simple cubic hard-core Bose gas on $(\Z/L\Z)^3$ in the canonical sector with exactly $n_L$ particles, where $n_L/V\to q\in(0,1)$ and $r:=\min(q,1-q)$. At each fixed $T\ge 0$, the canonical Gibbs states (ground projections at $T=0$) converge on every local observable. In the regimes
+\[
+\begin{array}{c|c|c}
+\text{minority filling }r & \text{reduced temperature }T & b(r)\\ \hline
+0<r\le 1/2 & 0\le T\le 0.004\,r^{2/3} & 0.004\,r\\
+0<r\le 10^{-6} & 0\le T\le r^{2/3} & 0.04\,r
+\end{array}
+\]
+the limiting local correlations satisfy
+\begin{equation}\label{eq:canonical_odlro}
+m_{\mathrm{loc}}:=\lim_{|x|\to\infty}\lim_{L\to\infty}\langle b_0^\dagger b_x\rangle_{n_L,T}\ \ge\ b(r).
+\end{equation}
+In the successive dilute limit $L\to\infty$ then $r\downarrow 0$ with $T=o(r^{2/3})$, one has $m_{\mathrm{loc}}/r\to 1$. At $T=0$, the full finite-volume zero-mode occupation also converges: $m_L\to m_{\mathrm{loc}}$. At $T>0$, the limiting momentum measure carries a zero-momentum atom of mass $m_{\mathrm{loc}}$, yielding condensation in growing observation cubes taken after the thermodynamic limit, and the same spatially averaged fixed-window condensation persists in open boxes and under number-preserving perturbations of norm $o(V)$.
+\end{theorem}
+
+\subsection{Relation to prior work}\label{sec:prior}
+In the spin-$1/2$ representation $b_x=S_x^-$, $n_x=\frac{1}{2}-S_x^z$, the model~\eqref{eq:Hphys} is the ferromagnetic quantum XY model in a uniform longitudinal magnetic field. In their foundational paper, Dyson, Lieb, and Simon~\cite[Theorem~5.2]{DLS78} established long-range order at positive temperature in dimensions $d\ge 3$ at exact half filling ($\mu=0$), where reflection positivity holds; Kennedy, Lieb, and Shastry~\cite{KLS88} extended half-filling ground-state order down to $d=2$. A uniform longitudinal field $\mu\neq 0$ destroys single-copy reflection positivity across bonds. Aizenman, Lieb, Seiringer, Solovej, and Yngvason~\cite[Theorem~1, eq.~(3)]{ALSSY04} proved positive-temperature condensation in $d\ge 3$ with a small staggered potential, which preserves mean half filling.
+
+Several December 2026 preprints address related regimes, though no theorem from any of them is assumed here: Goel~\cite{Goel26} studies canonical and grand canonical condensation on the cubic lattice in the dilute regime (small $\rho$, up to $T\lesssim \rho/\log(1/\rho)$), and Mishra and Senthilkumar~\cite{MS26} study low-density condensation on the cubic lattice at zero and low positive temperature, without covering general intermediate fields; Misaki~\cite{Misaki26} introduces the folded two-copy rung basis~\cite[eqs.~(3.6)--(3.8)]{Misaki26}, zero-temperature two-copy variation, plaquette connectivity~\cite[Lemmas~3--8]{Misaki26}, and neutral-observable uniqueness and $C^1$ pressure claims at $T=0$ on the two-dimensional square lattice, where positivity of ground-state excitation energies is available term by term; and D'Ambrosio~\cite{DAmbrosio26} analyzes conditional static stiffness and introduces the spatial reflection argument~\cite[Lemma~4.1]{DAmbrosio26} that suppresses non-origin zone-corner modes on even tori. See also Benassi, Lees, and Ueltschi~\cite{BLU15} for two-copy correlation inequalities and Heeney, Lis, Ryan, and Ueltschi~\cite[Theorem~2.6(a)]{HLRU26} for vertex reflection inequalities in the quantum XY model.
+
+The present work resolves the positive-temperature, general-field problem on the simple cubic lattice across the entire open interval $|\mu|<6t$ and at every canonical filling $q\in(0,1)$ via four main ingredients: (i)~a thermal spectral endpoint bound (\cref{sec:current}) that controls negative transition frequencies in the two-copy current integral without requiring ground-state positivity; (ii)~a free-boson kinetic entropy bound (\cref{sec:var}) coupled to a scalar dual optimizer (\cref{sec:cert}) that keeps thermal corrections linear in $T$; (iii)~an exact integer-arithmetic upper sum covering $1/8<r\le 1/2$ together with purely analytic radial estimates for $r\le 1/8$ and dilute fillings; and (iv)~an imaginary-time Duhamel perturbation comparison (\cref{lem:sign}) that avoids ground-state square-root trials and extends neutral equilibrium agreement and $C^1$ free energy (\cref{thm:uniqueness}) to positive temperature $T>0$ and all dimensions $d\ge 2$. For three-dimensional optical-lattice momentum-space measurements motivating \cref{sec:optics}, see Cayla et al.~\cite{Cayla18,Cayla20} (and Eckner et al.~\cite{Eckner25} for two-dimensional tweezer platforms).
+
+\section{Variational inequalities and free-boson entropy bound}\label{sec:var}
+
+\leavevmode\phantomsection\label{nt:reduced}If $\mu>0$, apply the particle--hole unitary flipping $b_x\leftrightarrow b_x^\dagger$ at every site $x\in\Lambda$. This maps $\mu$ to $-\mu$ up to an additive constant, preserves off-site correlations $\langle b_0^\dagger b_x\rangle$ by reality and spatial reflection, and alters $m_L$ by at most $1/V$ (from the $x=y$ diagonal term). Passing to hopping units $t=1$, write
+\[
+H := H_0 + u N,\qquad H_0 := -\sum_{\langle xy\rangle}(b_x^\dagger b_y + b_y^\dagger b_x),\qquad u:=|\mu|/t\in[0,6),
+\]
+so $u=6-12s$. At $u=0$, particle--hole symmetry gives $\langle n_0\rangle=1/2$. For $u>0$, flipping the Gibbs state produces a trial state with identical entropy and hopping energy but density $1-\langle n_0\rangle$, so minimality of free energy forces $\rho:=\langle n_0\rangle\le 1/2$, hence $\rho=r_L$. Define the nearest-neighbor hopping correlation, density imbalance, and nearest-neighbor longitudinal correlation by
+\begin{equation}\label{eq:GDz}
+G:=\langle b_0^\dagger b_{e_1}\rangle,\qquad D:=1-2\rho,\qquad z:=\langle Z_0 Z_{e_1}\rangle,\qquad E:=\rho-G,
+\end{equation}
+where $e_1=(1,0,0)$. By lattice symmetry all three coordinate directions coincide. Expanding $\exp(\beta(A-H))$ for a sufficiently large constant $A$ shows that the Gibbs density matrix has nonnegative entries in the occupation basis, whence $0\le G\le \rho$ by Cauchy--Schwarz.
+
+\leavevmode\phantomsection\label{nt:entropy}For any density matrix $R$, write $S(R):=-\Tr(R\log R)$ for its von Neumann entropy. Minimality of $\Tr(RH)-TS(R)$ at $R_{\mathrm{Gibbs}}$ follows from Klein's inequality: dividing the excess by $T$ yields $\Tr R(\log R-\log R_{\mathrm{Gibbs}})\ge 0$, proved by expanding in both eigenbases and applying $x\log(x/y)\ge x-y$ weighted by squared overlaps. At $T=0$, the ground projection minimizes $\Tr(RH)$. Testing with the coherent product state $\bigotimes_{x\in\Lambda}(\sqrt{1-q}\,|0\rangle+\sqrt{q}\,|1\rangle)$ (which has zero entropy, density $q$, and kinetic energy $-6q(1-q)$ per site) yields
+\[
+-6G + (6-12s)\rho - T\frac{S}{V} \le -6q(1-q) + (6-12s)q = 6q^2 - 12sq,
+\]
+where $S:=S(R_{\mathrm{Gibbs}})$ (and $S=0$ at $T=0$). Evaluating first at $q=s$ and then at $q=\rho$ gives the two kinetic-deficit inequalities
+\begin{equation}\label{eq:var1}
+E \le 2s\rho - s^2 + \frac{TS}{6V},\qquad E \le \rho^2 + \frac{TS}{6V}.
+\end{equation}
+
+\leavevmode\phantomsection\label{nt:fourier}For momenta $p=(p_1,p_2,p_3)\in(2\pi/L)\Z^3\bmod 2\pi$, define
+\[
+B_p:=\frac{1}{\sqrt{V}}\sum_{x\in\Lambda} e^{ip\cdot x} b_x,\qquad
+a_p:=\langle B_p^\dagger B_p\rangle,\qquad
+c_p:=\langle B_p B_p^\dagger\rangle = a_p + D,
+\]
+and the dispersion symbols\leavevmode\phantomsection\label{nt:gamw}
+\[
+\gamma_p:=\frac{1}{3}\sum_{i=1}^3\cos p_i,\qquad
+w_p:=\sum_{i=1}^3\sin^2 p_i,\qquad
+\epsilon_p:=6(1-\gamma_p).
+\]
+Denote normalized finite-volume momentum averages by an overbar $\overline{F}:=V^{-1}\sum_p F_p$ and normalized torus integrals by $\int F:=(2\pi)^{-3}\int_{[-\pi,\pi]^3} F(p)\,d^3p$. Fourier inversion yields $\overline{a}=\rho$, $\overline{\gamma a}=G$, and $a_0/V=m_L$ in the conjugated model.
+
+\begin{lemma}[Free-boson entropy bound and momentum shell estimates]\label{lem:entropy}
+Along any convergent subsequence of volumes $L\to\infty$ with $\rho\to r$ and $G\to g$, for every fixed $\theta>0$,
+\begin{equation}\label{eq:ent2}
+\limsup_{L\to\infty}\frac{S}{V}\ \le\ \frac{6(r-g)}{\theta} + \frac{1}{6}\theta^{3/2}.
+\end{equation}
+Moreover, the normalized sums $\overline{\1_{0<\sqrt{w}<\eta}w^{-1}}$ and $\overline{\1_{0<\sqrt{w}<\eta}w^{-1/2}}$ are bounded uniformly in $L$ by $C_0\eta$ and $C_0\eta^2$ respectively for an absolute constant $C_0$, and the same holds for the corresponding integrals.
+\end{lemma}
+
+\begin{proof}
+Embed the hard-core Hilbert space isometrically into the ordinary bosonic Fock space on $\Lambda$ truncated to total particle number at most $V$. The compression of the free bosonic kinetic operator $T_{\mathrm{free}}:=\sum_p \epsilon_p \hat{a}_p^\dagger \hat{a}_p$ to the hard-core subspace equals $H_0+6N$, because bosonic hops onto occupied sites project to zero. Applying the Gibbs free-energy inequality on this truncated Fock space at auxiliary temperature $\theta>0$ gives
+\[
+6V(\rho-G) - \theta S = \Tr(R_{\mathrm{Gibbs}}T_{\mathrm{free}}) - \theta S(R_{\mathrm{Gibbs}}) \ge -\theta\log\Tr_{\mathcal{H}_{\mathrm{bose},\le V}} e^{-T_{\mathrm{free}}/\theta}.
+\]
+In the orthonormal plane-wave occupation basis, the eigenvalues of $T_{\mathrm{free}}$ are $\sum_p n_p\epsilon_p$. Allowing $0\le n_0\le V$ for the zero mode $\epsilon_0=0$ and dropping the total-number constraint on $p\neq 0$ yields
+\[
+\frac{S}{V}\le \frac{6(\rho-G)}{\theta} + \frac{\log(V+1)}{V} + \frac{1}{V}\sum_{p\neq 0}\bigl(-\log(1-e^{-\epsilon_p/\theta})\bigr).
+\]
+For the shell estimate, fold each coordinate $p_i$ to its distance from $\pi\Z$. In units of $\pi/L$, these folded coordinates are integers in $[0,\lfloor L/2\rfloor]$, each with at most four preimages in $(2\pi/L)\Z\bmod 2\pi$. The shell where the maximum folded integer equals $k\ge 1$ contains at most $4^3((k+1)^3-k^3)$ momenta and satisfies $\sqrt{w_p}\ge 2k/L$ (since $|\sin t|\ge 2|t|/\pi$ on $[-\pi/2,\pi/2]$). Summing $k^{-2}$ and $k^{-1}$ over $1\le k<\eta L/2$ bounds the normalized sums of $w^{-1}$ and $w^{-1/2}$ on $0<\sqrt{w}<\eta$ by universal multiples of $\eta$ and $\eta^2$, uniformly in $L$. Near $p=0$, $-\log(1-e^{-\epsilon_p/\theta})\le C_\theta(1+|\log|p||)$, which is dominated by the same shell count, so Riemann sums converge to the integral over $[-\pi,\pi]^3$. On $[-\pi,\pi]^3$, $\epsilon_p=4\sum_i\sin^2(p_i/2)\ge (4/\pi^2)|p|^2$. Expanding $-\log(1-e^{-\epsilon_p/\theta})=\sum_{j\ge 1}j^{-1}e^{-j\epsilon_p/\theta}$ and extending each Gaussian integral to $\R^3$ gives
+\[
+\int\bigl(-\log(1-e^{-\epsilon_p/\theta})\bigr)\le \frac{1}{(2\pi)^3}\sum_{j=1}^\infty \frac{1}{j}\left(\frac{\pi^3\theta}{4j}\right)^{3/2} = \frac{\pi^{3/2}\theta^{3/2}}{64}\sum_{j=1}^\infty j^{-5/2}\le \frac{5\pi^{3/2}}{192}\theta^{3/2}<\frac{1}{6}\theta^{3/2},
+\]
+using $\sum_{j\ge 1}j^{-5/2}\le 1+\int_1^\infty x^{-5/2}\,dx=5/3$ and $5\pi^{3/2}/192<0.146<1/6$.
+\end{proof}
+
+Applying~\eqref{eq:ent2} with $\theta=3s^{4/5}$ to the first bound in~\eqref{eq:var1} under $0\le T\le 0.015\,s^{4/5}$ gives
+\[
+(1-T/\theta)(r-g)\le 2sr - s^2 + \frac{T\theta^{3/2}}{36} \le 2sr - s^2 + \frac{0.015\cdot 3^{3/2}}{36}s^2 < 2sr - 0.98\,s^2.
+\]
+Since $r-g\ge 0$ and $1-T/\theta>0$, this forces $r\ge 0.49\,s$, which in turn implies $T\le 0.015(r/0.49)^{4/5}<0.027\,r^{4/5}$. Setting $\theta=3r^{4/5}$ in the second bound of~\eqref{eq:var1} and writing \leavevmode\phantomsection\label{nt:G0}$G_0:=r(1-r)$ gives
+\begin{equation}\label{eq:G0_g}
+G_0 - g = (r-g) - r^2 \le \frac{(1/3 + 3^{3/2}/36)\,T r^{6/5}}{1 - T/\theta}\le \frac{1}{2}T r^{6/5},
+\end{equation}
+because $T/\theta\le 0.009$ and $(1/3+3^{3/2}/36)/0.991<0.483<1/2$. In particular $g>0$ for all $s\in(0,1/2]$.
+
+\section{Two folds: rung covariance and reflection monotonicity}\label{sec:folds}
+
+Following~\cite[eqs.~(3.6)--(3.8)]{Misaki26}, take two copies of the hard-core space on each site and introduce the orthonormal \emph{rung basis}
+\begin{equation}\label{eq:rung}
+e:=|00\rangle,\qquad c:=\frac{|10\rangle+|01\rangle}{\sqrt{2}},\qquad d':=\frac{i(|10\rangle-|01\rangle)}{\sqrt{2}},\qquad f:=|11\rangle,
+\end{equation}
+and the two entrywise nonnegative ladder operators \leavevmode\phantomsection\label{nt:Pj}$P_j:=|e\rangle\langle j|+|j\rangle\langle f|$ for $j\in\{c,d'\}$. Direct action on the four basis vectors verifies
+\begin{equation}\label{eq:b_rung}
+b_1=\frac{P_c+iP_{d'}}{\sqrt{2}},\qquad b_2=\frac{P_c-iP_{d'}}{\sqrt{2}},
+\end{equation}
+so $n_1+n_2=|c\rangle\langle c|+|d'\rangle\langle d'|+2|f\rangle\langle f|$ is diagonal and the doubled directed hopping operator transforms into
+\begin{equation}\label{eq:hop_rung}
+b_{1,x}^\dagger b_{1,y} + b_{2,x}^\dagger b_{2,y} = P_{c,x}^\dagger P_{c,y} + P_{d',x}^\dagger P_{d',y},
+\end{equation}
+whose matrix entries in the rung basis are all nonnegative. For two independent identical copies governed by $H^{(1)}+H^{(2)}$, the folded Gibbs matrix therefore has all entries nonnegative.
+
+\begin{lemma}[Folded covariance and corner-mode suppression]\label{lem:folds}
+In the grand canonical Gibbs state at any $T>0$ (and in the ground projection at $T=0$) on $\Lambda=(\Z/L\Z)^3$,
+\begin{equation}\label{eq:cov4}
+z\ge D^2 - 4G^2,
+\end{equation}
+and for every nonzero momentum $p\neq 0$ with $w_p=0$ (occurring only when $L$ is even),
+\begin{equation}\label{eq:corner5}
+\frac{a_p}{V}\le \frac{2}{L}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+On a single rung, direct calculation gives\leavevmode\phantomsection\label{nt:Ifold}
+\[
+n_1-n_2 = i(|c\rangle\langle d'|-|d'\rangle\langle c|),\qquad I:=i(b_1^\dagger b_2 - b_2^\dagger b_1) = |c\rangle\langle d'|+|d'\rangle\langle c|.
+\]
+Thus $I$ is the entrywise modulus of $n_1-n_2$ in the rung basis. For distinct sites $x\neq y$, nonnegativity of the folded two-copy Gibbs matrix gives $|\langle (n_{1,x}-n_{2,x})(n_{1,y}-n_{2,y})\rangle|\le \langle I_x I_y\rangle$. By independence of the two copies and single-copy number conservation, the left side equals $2|\Cov(n_x,n_y)|$, while the right side equals $2|\langle b_x^\dagger b_y\rangle|^2$. Setting $x=0,y=e_1$ and writing $z=(1-2\rho)^2+4\Cov(n_0,n_{e_1})$ proves~\eqref{eq:cov4}.
+
+For~\eqref{eq:corner5} (adapting~\cite[Lemma~4.1]{DAmbrosio26}), \leavevmode\phantomsection\label{nt:Jfold}let $J:=\lfloor L/2\rfloor$ and fix $0\le j<J$. Reflect the first coordinate about the bond midpoint $j+1/2$, pairing the $J$ slices $j,j-1,\dots,j-J+1$ with their mirror images $j+1,j+2,\dots,j+J$ (modulo $L$). When $L$ is odd, the single slice $j-J$ is fixed under reflection. Applying the rung basis~\eqref{eq:rung} to each mirrored pair turns pairs of mirrored interior bonds into~\eqref{eq:hop_rung}, turns each bond directly crossing the mirror between $j$ and $j+1$ into $-(b_1^\dagger b_2+b_2^\dagger b_1)=\operatorname{diag}(0,-1,1,0)$ (which is diagonal in the rung basis), and for odd $L$ turns the pair of bonds from a site $w$ in the fixed slice to a mirrored pair into $-\sqrt{2}(b_w^\dagger P_c+P_c^\dagger b_w)$ (nonnegative off-diagonal entries in $-H$). Adding a constant diagonal shift makes the folded Gibbs matrix entrywise nonnegative. Since $0$ lies in the half $\{j-J+1,\dots,j\}$, for $x=0$ and $y=(j,y_2,y_3)$ we obtain
+\[
+0\le \langle P_{d',x}^\dagger P_{d',y}\rangle = \frac{1}{2}\langle (b_{1,x}^\dagger - b_{2,x}^\dagger)(b_{1,y}-b_{2,y})\rangle = C(y) - C(y+e_1),
+\]
+where \leavevmode\phantomsection\label{nt:Cx}$C(y):=\langle b_0^\dagger b_y\rangle$, using reflection symmetry across $j+1/2$ (note that the mirror of $y$ is $y+e_1$ and the mirror of $0$ is $2j+1$). Permuting coordinates shows that $C(y)\in[0,1]$ is nonincreasing in each coordinate distance $|y_i|\in\{0,1,\dots,J\}$. When $L$ is even and $p\neq 0$ satisfies $w_p=0$, some coordinate satisfies $p_i=\pi$. Fixing the other two coordinates, the alternating sum along coordinate $i$ splits into two monotone runs of values in $[0,1]$, hence has modulus at most $2$. Summing over the remaining $L^2$ choices and dividing by $V=L^3$ yields~\eqref{eq:corner5}.
+\end{proof}
+
+\section{Thermal two-copy current inequality}\label{sec:current}
+
+\begin{proposition}[Thermal current inequality]\label{prop:current}
+At every $T>0$ on $\Lambda=(\Z/L\Z)^3$, define for each momentum $p$ the double-commutator expectation
+\begin{equation}\label{eq:Mp}
+M_p := \langle [B_p^\dagger, [H, B_p]]\rangle = 12G + uD - 6\gamma_p z \ge 0.
+\end{equation}
+Then
+\begin{equation}\label{eq:curr7}
+\overline{\frac{w a^3}{M + 3T a}}\ \le\ \frac{3G}{4}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Fix a coordinate direction $i\in\{1,2,3\}$ and consider two independent copies of $H$ in the rung basis~\eqref{eq:rung}. Attach opposite phases $e^{i\alpha}$ and $e^{-i\alpha}$ to the two directed hopping channels in direction $i$ (and conjugates on reverse hops):
+\[
+K_{\mathrm{tw}}(\alpha) := H^{(1)} + H^{(2)} - \sum_{x\in\Lambda}\Bigl[(e^{i\alpha}-1)P_{c,x}^\dagger P_{c,x+e_i} + (e^{-i\alpha}-1)P_{d',x}^\dagger P_{d',x+e_i} + \mathrm{h.c.}\Bigr].
+\]
+For a sufficiently large scalar shift $A$, every matrix entry of $A-K_{\mathrm{tw}}(\alpha)$ is bounded in modulus by the corresponding nonnegative entry of $A-K_{\mathrm{tw}}(0)$. Matrix multiplication preserves entrywise modulus domination by the triangle inequality, so the exponential series gives $\Tr e^{-\beta K_{\mathrm{tw}}(\alpha)}\le \Tr e^{-\beta K_{\mathrm{tw}}(0)}$ for all $\alpha\in\R$. Expanding $P_c^\dagger P_c - P_{d'}^\dagger P_{d'}=b_1^\dagger b_2 + b_2^\dagger b_1$ via~\eqref{eq:b_rung} shows that the negative first derivative at $\alpha=0$ is\leavevmode\phantomsection\label{nt:Ji}
+\[
+J_i := -K_{\mathrm{tw}}'(0) = i\sum_{x\in\Lambda}(b_{x,1}^\dagger b_{x+e_i,2} + b_{x,2}^\dagger b_{x+e_i,1} - \mathrm{h.c.}) = 2\sum_p \sin p_i\,(B_{p,1}^\dagger B_{p,2} + B_{p,2}^\dagger B_{p,1}),
+\]
+while $K_{\mathrm{tw}}''(0)=\sum_x(b_{x,1}^\dagger b_{x+e_i,1}+b_{x,2}^\dagger b_{x+e_i,2}+\mathrm{h.c.})$ has expectation $\langle K_{\mathrm{tw}}''(0)\rangle = 4VG$. Using the Duhamel formula $\frac{d}{d\alpha}e^{-\beta K_{\mathrm{tw}}(\alpha)}=-\int_0^\beta e^{-(\beta-v)K_{\mathrm{tw}}(\alpha)}K_{\mathrm{tw}}'(\alpha)e^{-vK_{\mathrm{tw}}(\alpha)}\,dv$ and differentiating $\Tr e^{-\beta K_{\mathrm{tw}}(\alpha)}$ twice at its maximum $\alpha=0$ yields
+\[
+\int_0^\beta \langle J_i(v) J_i\rangle\,dv \le 4VG,\qquad J_i(v):=e^{v K_{\mathrm{tw}}(0)} J_i e^{-v K_{\mathrm{tw}}(0)}.
+\]
+Define the single-copy imaginary-time correlator \leavevmode\phantomsection\label{nt:Fp}$F_p(v):=\langle B_p(v) B_p^\dagger\rangle$ for $0\le v\le\beta$. Translation invariance pairs only equal momenta, separate copy number conservation kills same-charge pairings, and trace cyclicity gives $\langle B_p^\dagger(v) B_p\rangle = F_p(\beta-v)$. Hence
+\begin{equation}\label{eq:int_F}
+8\sum_p \sin^2 p_i \int_0^\beta F_p(v) F_p(\beta-v)\,dv \le 4VG.
+\end{equation}
+
+Fix $p$ and suppress the subscript. Expanding in an eigenbasis $\{|j\rangle\}$ of $H$ with eigenvalues $E_j$ and partition function \leavevmode\phantomsection\label{nt:Zpart}$\mathcal{Z}:=\Tr e^{-\beta H}$ gives
+\[
+F(v) = \sum_{j,k} \alpha_{jk} e^{-v\omega_{jk}},\qquad \alpha_{jk}:=\frac{e^{-\beta E_j}|\langle j|B_p|k\rangle|^2}{\mathcal{Z}}\ge 0,\quad \omega_{jk}:=E_k-E_j,
+\]
+with endpoints $F(0)=c>0$ and $F(\beta)=a>0$. \leavevmode\phantomsection\label{nt:epm}Set $e_+:=-F'(0)=\sum\alpha_{jk}\omega_{jk}$ and $e_-:=F'(\beta)=-\sum\alpha_{jk}\omega_{jk}e^{-\beta\omega_{jk}}$. Then
+\[
+e_+ + e_- = \sum_{j,k}\alpha_{jk}\omega_{jk}(1-e^{-\beta\omega_{jk}}) = \langle B_p^\dagger [H,B_p] - [H,B_p]B_p^\dagger\rangle = \langle [B_p^\dagger, [H, B_p]]\rangle \ge 0.
+\]
+Using $[H,b_x]=Z_x\sum_{y\sim x}b_y - ub_x$, $[b_x^\dagger, Z_x]=2b_x^\dagger$, and $[b_x^\dagger, b_x]=-Z_x$, summing over $x$ and Fourier transforming gives the exact formula~\eqref{eq:Mp}.
+
+Unlike at zero temperature, $e_+$ can be negative at positive temperature because $\omega_{jk}$ can be negative. For every $\omega_{jk}<0$, writing $x=-\omega_{jk}>0$ and using $xe^{-\beta x}\le T/e$ yields
+\[
+e_+ \ge -\sum_{\omega_{jk}<0} (\alpha_{jk}e^{-\beta\omega_{jk}})(x e^{-\beta x}) \ge -\frac{T}{e}\sum_{j,k}\alpha_{jk}e^{-\beta\omega_{jk}} = -\frac{Ta}{e}.
+\]
+By Cauchy--Schwarz on the tilted weights $\alpha_{jk}e^{-v\omega_{jk}}$, $\log F(v)$ is convex on $[0,\beta]$. Its endpoint tangents at $v=0$ and $v=\beta$ give, for $0\le v\le\beta$,
+\[
+F(v)F(\beta-v)\ge ac\exp\Bigl(-\min(v,\beta-v)\Bigl(\frac{e_+}{c}+\frac{e_-}{a}\Bigr)\Bigr).
+\]
+Since $c=a+D$ with $D=1-2\rho\ge 0$, we have $0\le D/c\le 1$ and
+\[
+\frac{e_+}{c}+\frac{e_-}{a} = \frac{M}{a} - \frac{e_+ D}{ac} \le \frac{M}{a} + \frac{T}{e}=:q.
+\]
+Integrating over $[0,\beta]$ by symmetry about $\beta/2$ and applying $1-e^{-y}\ge y/(1+y)$ (for $y=\beta q/2>0$) together with $c\ge a$ and $2+e^{-1}<3$ gives
+\[
+\int_0^\beta F(v)F(\beta-v)\,dv \ge \frac{2ac}{q}\bigl(1-e^{-\beta q/2}\bigr) \ge \frac{2ac}{q+2T} \ge \frac{2a^2}{M/a + 3T} = \frac{2a^3}{M+3Ta}.
+\]
+Substituting this bound into~\eqref{eq:int_F}, summing over $i=1,2,3$, and dividing by $16V$ proves~\eqref{eq:curr7}.
+\end{proof}
+
+\section{Dual occupation bound and exact cubic-lattice integral certificate}\label{sec:cert}
+
+\leavevmode\phantomsection\label{nt:fIK}For $0<h\le 1$, define the nonnegative momentum cutoff $f_p:=(\gamma_p - 1 + h)_+$ and the cubic torus integrals
+\[
+I(h):=\int\frac{f^{3/2}}{\sqrt{w}},\qquad K(h):=\int\frac{f^2}{w},
+\]
+with finite-volume Riemann sums $I_L(h)$ and $K_L(h)$ normalized by $V$ and summed over $w_p>0$.
+
+\begin{lemma}[Scalar dual bound and finite-volume occupation inequality]\label{lem:dual}
+Let $M_*>0$ satisfy $M_p\le M_*$ on $\{p:f_p>0\}$. For every $\lambda>0$ and $p$ with $w_p>0$,
+\begin{equation}\label{eq:dual8}
+f_p a_p \le \lambda\frac{w_p a_p^3}{M_*+3Ta_p} + \frac{2\sqrt{M_*}}{3\sqrt{3\lambda}}\frac{f_p^{3/2}}{\sqrt{w_p}} + \frac{3T}{4\lambda}\frac{f_p^2}{w_p}.
+\end{equation}
+Consequently, for all $T\ge 0$ and all $L\ge 3$ (with the $14h/L$ term omitted when $L$ is odd),
+\begin{equation}\label{eq:occ9}
+h\frac{a_0}{V} \ge G - (1-h)\rho - \frac{14h}{L} - \frac{3\lambda}{4}G - \frac{2\sqrt{M_*}}{3\sqrt{3\lambda}}I_L(h) - \frac{3T}{4\lambda}K_L(h).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\leavevmode\phantomsection\label{nt:Phib}Set $\Phi(b):=\sup_{x\ge 0}\bigl(fx-\lambda w x^3/(M_*+bx)\bigr)$ for $b\ge 0$. If $f=0$, $\Phi(b)=0$. If $f>0$, the derivative vanishes uniquely at $f=\lambda w x^2(3M_*+2bx)/(M_*+bx)^2$, whose right-hand side increases strictly from $0$ to $\infty$ since $x/(M_*+bx)$ is strictly increasing. By the implicit function theorem, the maximizer $x(b)$ varies smoothly in $b\ge 0$. At $b=0$, direct optimization gives $\Phi(0)=\frac{2\sqrt{M_*}}{3\sqrt{3\lambda}}f^{3/2}/\sqrt{w}$. By the envelope theorem,
+\[
+\Phi'(b) = \frac{\lambda w x^4}{(M_*+bx)^2} = \frac{f^2}{\lambda w}\left(\frac{M_*+bx}{3M_*+2bx}\right)^2 \le \frac{f^2}{4\lambda w}.
+\]
+Integrating from $b=0$ to $b=3T$ proves~\eqref{eq:dual8}.
+
+Since $f_p\ge \gamma_p-(1-h)$ everywhere, $f_0=h$, and $f_p\le h$ at the at most seven non-origin corners where $w_p=0$ (for even $L$), averaging~\eqref{eq:dual8} over $\{p:w_p>0, f_p>0\}$ and applying~\eqref{eq:corner5} and~\eqref{eq:curr7} (noting $M_*\ge M_p$ increases the denominator in~\eqref{eq:curr7}) yields~\eqref{eq:occ9} for all $T>0$. Choosing the continuous upper bound\leavevmode\phantomsection\label{nt:Zstar}
+\[
+M_* = 12G + uD + 6\max\bigl(-Z_*,-(1-h)Z_*\bigr),\qquad Z_*:=D^2-4G^2,
+\]
+via~\eqref{eq:cov4} (increased by any arbitrarily small positive slack if needed) and sending $T\downarrow 0$ at fixed $L$ extends~\eqref{eq:occ9} to the $T=0$ ground projection without dividing by any zero excitation energy.
+\end{proof}
+
+Along a convergent subsequence with $\rho\to r\in(0,1/2]$ and $G\to g>0$, set
+\begin{equation}\label{eq:AB_def}
+A:=\max\Bigl(1,\frac{g}{G_0}\Bigr),\qquad
+Z_0:=(1-2r)^2-4G_0^2,\qquad
+B(r,h):=4-2r-8r^2+4r^3+\frac{h(Z_0)_+}{r}.
+\end{equation}
+On $1-h\le\gamma\le 1$, dividing the limiting bound for $M_p$ by $6$ gives $2g+(u/6)(1-2r)-\gamma(1-2r)^2+4\gamma g^2$. Replacing $u/6\le 1$ and bounding by $A^2$ times the expression at $g=G_0=r(1-r)$ (valid since $(1-2r)-\gamma(1-2r)^2\ge 0$ and $A\ge 1$), then maximizing over $\gamma\in[1-h,1]$, shows that $M_*:=6r B(r,h) A^2$ is a valid uniform upper bound in the limit of~\eqref{eq:occ9}.
+
+\begin{lemma}[Cubic-lattice integral inequality]\label{lem:int10}
+For $0<r\le 1/8$, set $h:=2r$. For $1/8<r\le 1/2$, set $h:=k/40$ where $k\in\{10,\dots,40\}$ is a nearest integer to $80r$ (either tie). Then $1.9\,r\le h\le 2.1\,r$ and
+\begin{equation}\label{eq:lem10}
+\frac{\tfrac{9}{2}(1-r)B(r,h)I(h)^2}{r(h-r)^3} < 0.915^3,\qquad
+K(h)\le 0.14\,h^2\begin{cases}\sqrt{h}, & r\le 1/8,\\ 1, & r>1/8.\end{cases}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{Small fillings $0<r\le 1/8$ (purely analytic).} Change variables to $x_i=\sin(p_i/2)$ with $R=|x|$, so the normalized torus measure becomes $\pi^{-3}\prod_{i=1}^3(1-x_i^2)^{-1/2}\,d^3x$, $f=(h-\frac{2}{3}R^2)_+$, and $w=4\sum_i x_i^2(1-x_i^2)\ge 4R^2(1-R^2)$. On the support of $f$, $R^2\le 3h/2\le 3/8$ and $\prod_{i=1}^3(1-x_i^2)\ge 1-R^2$. Converting to spherical coordinates yields
+\[
+I(h)\le \frac{4\pi}{\pi^3(1-3h/2)}\int_0^{\sqrt{3h/2}}\frac{(h-\frac{2}{3}R^2)^{3/2}}{2R}R^2\,dR = \frac{3h^{5/2}}{5\pi^2(1-3h/2)} < 0.098\,h^{5/2},
+\]
+and similarly, using $\int_0^1(1-y^2)^2\,dy=8/15$,
+\[
+K(h)\le \frac{4\pi}{\pi^3(1-3h/2)^{3/2}}\int_0^{\sqrt{3h/2}}\frac{(h-\frac{2}{3}R^2)^2}{4R^2}R^2\,dR = \frac{8\sqrt{3/2}\,h^{5/2}}{15\pi^2(1-3h/2)^{3/2}} < 0.14\,h^{5/2}.
+\]
+Substituting $h=2r$ makes the first left-hand side in~\eqref{eq:lem10} at most $144(0.098)^2 r(1-r)B(r,2r)$. On $(0,1/10]$, $B\le 6$ and $r(1-r)\le 0.09$, giving $<0.747<0.915^3=0.766060875$. On $[1/10,1/8]$, both the polynomial part of $B$ and $Z_0(r)$ decrease, with $Z_0(1/10)=0.6076$, giving $B(r,2r)\le 5.02$ and $r(1-r)\le 7/64$, hence $<0.760<0.915^3$.
+
+\emph{Compact intermediate range $1/8<r\le 1/2$ (exact integer-arithmetic certificate).} First, since $f\le h\gamma_+$, reflection of all signs halves the square integral and individual sign reflections kill cross terms, giving
+\[
+K(h)\le h^2\int\frac{\gamma_+^2}{w} = \frac{h^2}{18}\int\frac{\sum_i\cos^2 p_i}{w} = \frac{h^2}{18}\Bigl(3\int w^{-1} - 1\Bigr).
+\]
+We upper-bound $I(k/40)$ and $\int w^{-1}$ using exact rational arithmetic with \leavevmode\phantomsection\label{nt:NcQ}$N_c:=256$ and $Q:=10^6$, dividing $[0,\pi]^3$ (by evenness) into $N_c^3$ equal cubes. First verify $\pi>3.1415926$ from Machin's identity $4\arctan(1/5)-\arctan(1/239)=\pi/4$ (checked via double-angle tangent identities $\tan 2a=5/12$, $\tan 4a=120/119$) by taking $8$ alternating terms for $\arctan(1/5)$ and $3$ for $\arctan(1/239)$. For each $0\le j<N_c$, \leavevmode\phantomsection\label{nt:xj}put $x_j:=3.1415926\,j/N_c$ and
+\[
+C_j := \min\Bigl(Q,\ 1+\operatorname{trunc}\Bigl(Q\sum_{m=0}^{12}\frac{(-1)^m x_j^{2m}}{(2m)!}\Bigr)\Bigr),\qquad
+W_j := \left\lfloor\frac{Q^2 - C_{\min(j,N_c-1-j)}^2}{Q}\right\rfloor,
+\]
+where $\operatorname{trunc}$ truncates toward zero. Since $x_j<\pi$ implies $x_j^2/(25\cdot 26)<1$, the alternating Taylor tail after $m=12$ is strictly negative, so monotonicity of $\cos$ implies $\cos p\le C_j/Q$ throughout cell $j$, and reflection into $[0,\pi/2]$ gives $\sin^2 p\ge W_j/Q$ throughout cell $j$.
+
+For each cell triple $(j_1,j_2,j_3)\in\{0,\dots,N_c-1\}^3$, \leavevmode\phantomsection\label{nt:w0g0}set $w_0:=W_{j_1}+W_{j_2}+W_{j_3}$, $g_0:=\max(0,\lceil(C_{j_1}+C_{j_2}+C_{j_3})/3\rceil)$, and $j_f:=(g_0-Q(1-h))_+$. Whenever $w_0>0$, the cell means of $w^{-1/2}$ and $w^{-1}$ multiplied by $Q$ are bounded above by $\lceil\sqrt{Q^3/w_0}\rceil$ and $1+\lfloor Q^2/w_0\rfloor$ respectively. Exactly the eight corner triples have $w_0=0$; on each corner cell, if $d$ is the maximum distance of a coordinate from the adjacent corner, then $\sqrt{w}\ge 2d/\pi$, and the cell volume fraction with $d\le y\pi/N_c$ is $y^3$ for $0\le y\le 1$. Integrating $d^{-1}$ and $d^{-2}$ against $3y^2\,dy$ yields the exact analytic corner upper bounds $(3N_c Q)/4$ and $(3N_c^2 Q)/4$ respectively. Multiplying the first bound by $\lceil\sqrt{j_f^3/Q}\rceil$, summing over all $N_c^3$ cells, and dividing by $Q^2 N_c^3$ produces an exact rational upper bound \leavevmode\phantomsection\label{nt:Uk}$U_k\ge I(k/40)$; summing the second bound and dividing by $Q N_c^3$ produces an exact rational upper bound on $\int w^{-1}$.
+
+Partition each nearest-integer cell $[h/2-1/160, h/2+1/160]\cap[1/8,1/2]$ into $20$ subintervals $[a,b]$ of width $1/1600$. On each subinterval, $1-r$ and $B(r,h)$ are nonincreasing (since both $4-2r-8r^2+4r^3$ and $(Z_0)_+/r$ decrease on $[1/8,1/2]$), and $r(h-r)^3$ decreases for $r>h/4$ (which holds since $r\ge h/2-1/160>h/4$). Executing the exact integer calculation (\texttt{code/certificate.py}, \texttt{code/certificate.txt}, using arbitrary-precision rational checks and exact verified integer square roots) establishes:
+\begin{itemize}
+\item $\int w^{-1}\le 1\,072\,316/10^6$, whence $K(h)/h^2\le (3\cdot 1.072316-1)/18<0.1232<0.14$;
+\item $\max_{10\le k\le 40}\max_{[a,b]}\frac{\frac{9}{2}(1-a)B(a,h)U_k^2}{b(h-b)^3}\le 755\,822/10^6 < 0.915^3 = 766\,060.875/10^6$ (attained at $k=38$).
+\end{itemize}
+This proves~\eqref{eq:lem10} with zero floating-point quadrature.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}: occupation, pointwise order, and response}\label{sec:proof_main}
+
+\begin{proof}[Proof of \cref{thm:main}]
+We already proved $r\ge 0.49\,s$ and $T\le 0.027\,r^{4/5}$ in \cref{sec:var}. Let $h$ be given by \cref{lem:int10}, and \leavevmode\phantomsection\label{nt:PM0C}put $P:=r(h-r)$, $C:=3G_0/4$, $M_0:=6rB(r,h)$, and $\lambda:=0.915\,P/(3C)$. Since $h-r\ge 0.9r$ and $1-r\le 1$, we have $\lambda\ge 0.366\,r$. Inequality~\eqref{eq:lem10} rewrites as $CM_0 I(h)^2<(0.915\,P)^3$, so with $M_*=M_0 A^2$ and $g\le A G_0$,
+\[
+\frac{3\lambda}{4}g + \frac{2\sqrt{M_*}}{3\sqrt{3\lambda}}I(h) \le A\Bigl(\lambda C + \frac{2\sqrt{M_0}\,I(h)}{3\sqrt{3\lambda}}\Bigr) \le A\Bigl(\frac{1}{3}+\frac{2}{3}\Bigr)0.915\,P = 0.915\,AP.
+\]
+For the thermal term, \cref{lem:int10} gives $3T K(h)/(4\lambda)\le 2T r^{6/5}$: indeed, $3(0.14)(2.1)^2/(4\cdot 0.366)<1.27$, and $1.27\cdot 8^{1/5}<2$ on $(1/8,1/2]$ while $1.27\sqrt{2r}\le 2r^{1/5}$ on $(0,1/8]$. Meanwhile, by~\eqref{eq:G0_g} when $A=1$ and by $(A-1)(1-h)r\ge 0$ when $A>1$, we have $g-(1-h)r\ge AP-\frac{1}{2}T r^{6/5}$. Passing to the $L\to\infty$ limit in~\eqref{eq:occ9} (using the shell convergence of \cref{lem:entropy}) yields
+\[
+hm \ge 0.085\,AP - 2.5\,T r^{6/5} \ge (0.085\cdot 0.9 - 2.5\cdot 0.027)r^2 = 0.009\,r^2.
+\]
+Dividing by $h\le 2.1\,r$ gives $m\ge 0.009/2.1\,r > 0.004\,r$.
+
+\emph{Pointwise off-diagonal long-range order~\eqref{eq:odlro_limit}.} Excluding $w_p=0$, apply~\eqref{eq:dual8} with $M_*=24$ (valid since $12G+uD+6\le 18$) and $f_p=\1_S(p)$ for any subset $S\subset\{p:w_p>0\}$. By~\eqref{eq:curr7} (and cooling at fixed $L$ for $T=0$),
+\[
+\overline{\1_S a} \le \frac{3\lambda}{4}G + \frac{2\sqrt{24}}{3\sqrt{3\lambda}}\overline{\1_S w^{-1/2}} + \frac{3T}{4\lambda}\overline{\1_S w^{-1}}.
+\]
+Choose $\lambda$ small first, and then apply the uniform shell bounds of \cref{lem:entropy} near $w=0$; outside a fixed neighborhood of $w=0$, the weights are bounded. Thus subsets $S$ of small normalized cardinality carry uniformly small mass $\overline{\1_S a}$ as $L\to\infty$. Since $\overline{a}\le 1$, the set $\{p:w_p>0,\,a_p>R\}$ has normalized cardinality at most $1/R$, so truncating the nonzero-$w$ background \leavevmode\phantomsection\label{nt:tildea}$\tilde{a}_p:=\min(a_p,R)$ incurs uniformly vanishing $L^1$ loss as $R\to\infty$. The non-origin corners with $w_p=0$ contribute at most $14/L\to 0$ by~\eqref{eq:corner5}. By Parseval's identity, the Fourier coefficients of $\tilde{a}_p$ have sum of squared moduli at most $R^2$. If infinitely many fixed displacements $x\in\Z^3$ had limiting $|C(x)-m|>\varepsilon$, choosing $R$ so that the truncation loss is below $\varepsilon/4$ and selecting more than $4R^2/\varepsilon^2$ such displacements yields a contradiction for large $L$. Hence $\lim_{|x|\to\infty}C(x)=m$.
+
+\emph{Quasiaverage symmetry breaking and strict field response.} \leavevmode\phantomsection\label{nt:XQR1}Let $X_x:=b_x+b_x^\dagger$, $Y_x:=i(b_x^\dagger-b_x)$, $X:=V^{-1}\sum_x X_x$, $Q:=1+X$, $d:=\langle Q^2\rangle=1+\langle X^2\rangle$, and set
+\[
+R_1 := \frac{QRQ}{d},\qquad R_2 := \frac{\sqrt{R}Q^2\sqrt{R}}{d},
+\]
+where $R$ is the Gibbs matrix (or ground projection at $T=0$). Writing $A_{\mathrm{op}}:=Q\sqrt{R}/\sqrt{d}$, we have $R_1=A_{\mathrm{op}}A_{\mathrm{op}}^\dagger$ and $R_2=A_{\mathrm{op}}^\dagger A_{\mathrm{op}}$, so $R_1$ and $R_2$ share all nonzero eigenvalues and have equal entropy. Since $0\le Q^2\le 4$ and $d\ge 1$, we have $R_2\le 4R$, whence $-\Tr(R_2\log R_2)\ge -\Tr(R_2\log R)-\log 4$ by operator monotonicity of $\log$ (proved by integrating $(1+y)^{-1}-(M+y)^{-1}$ over $y>0$, regularizing with $+\varepsilon I$ and letting $\varepsilon\downarrow 0$). At $T>0$, substituting $\log R=-\beta H-\log\mathcal{Z}$ yields
+\[
+\Tr(R_2 H) - T S(R_2) \le \Tr(R_2 H) + T\Tr(R_2\log R) + T\log 4 = -T\log\mathcal{Z} + T\log 4,
+\]
+while at $T=0$, $\operatorname{supp}(R_2)$ lies inside the ground eigenspace of $H$, so $\Tr(R_2 H)$ equals the ground energy. Since $S(R_1)=S(R_2)$ and $[R,H]=0$, the free energy of $R_1$ exceeds the minimum free energy by at most $T\log 4+\Tr((R_1-R_2)H)$, where $\Tr((R_1-R_2)H)=\langle[Q,[H,Q]]\rangle/(2d)$. Each hopping bond contributes at most $16/V^2$ and each field term at most $4u/V^2$, so the free-energy excess of $R_1$ per site is at most $(T\log 4)/V+O(1/V)=O(1/V)$. By global phase invariance $b_x\mapsto -b_x$, odd moments vanish and $\Tr(R_1 X)=2\langle X^2\rangle/d\ge \langle X^2\rangle=2m_L+D/V$, since $d\le 2$. Adding a source $-\xi V X$ ($\xi>0$) and comparing with $R_1$ forces $\liminf \langle X\rangle_\xi\ge 0.008\,r$ for every $\xi>0$ and hence in the $\xi\downarrow 0$ quasiaverage limit.
+
+Finally, to prove strict density response for $0<u<6$, evaluate $R_1$ at \emph{zero field} ($u=0$) at the same $T$ (allowed since $s\le 1/2$). By the bound just proved at $r=1/2$, \leavevmode\phantomsection\label{nt:c_resp}$\Tr(R_1 X)\ge c_0:=0.003$ for all sufficiently large $L$. Moreover, $R_1$ is invariant under global $\pi$-rotation about the $X$-axis (which preserves $H_0$ and $X$ while negating $Z_x$ and $Y_x$), so $\Tr(R_1 Z_x)=0$ and $\Tr(R_1(X_x Z_y+Z_x X_y))=0$. Applying the uniform spin rotation about the $Y$-axis by angle $\alpha$ sending $Z_x\mapsto Z_x\cos\alpha+X_x\sin\alpha$ and $X_x\mapsto X_x\cos\alpha-Z_x\sin\alpha$ preserves entropy, increases the kinetic energy $-(X_xX_y+Y_xY_y)/2$ per site by at most $3\sin^2\alpha$, and shifts the density from $1/2$ down by at least $(c_0/2)\sin\alpha$. Letting \leavevmode\phantomsection\label{nt:FLu}$F_L(u)$ denote the minimal free energy per site, testing $H_0+uN$ with this rotated state and $H_0$ with the actual field state gives
+\[
+F_L(0)+u\rho \le F_L(u) \le F_L(0) + \frac{u}{2} + 3\sin^2\alpha - \frac{uc_0}{2}\sin\alpha + o(1).
+\]
+Choosing $\sin\alpha=uc_0/12$ gives $r\le 1/2 - uc_0^2/48$. Undoing particle--hole conjugation for $\mu>0$ completes the proof.
+\end{proof}
+
+\section{Analytic regimes and prescribed mean density}\label{sec:analytic}
+
+\begin{proof}[Proof of \cref{thm:analytic_sat}]
+Assume $5.88\le u<6$, so $0<s\le 0.01$ and $T\le 0.015\,s^{4/5}$. Setting $\theta=3s^{4/5}$ in~\eqref{eq:var1} and~\eqref{eq:ent2}, the term $-s^2$ absorbs $T\theta^{3/2}/36$, leaving $(1-T/\theta)(r-g)\le 2sr$, whence $(r-g)/r\le 2s/0.995$. For any distinct sites $x\neq y$, positivity of the two-site reduced density matrix on $|10\rangle,|01\rangle$ gives $C(y-x)=|\langle 10|\rho_{xy}|01\rangle|\le \rho-\langle n_x n_y\rangle$, i.e.\ $\langle n_x n_y\rangle\le \rho-C(y-x)$. For any probability distribution $\nu$ on $\Lambda$, nonnegativity of $\Var(\sum_x \nu_x n_x)$ and Fourier inversion yield
+\begin{equation}\label{eq:var_nu}
+\rho^2 \le \rho\sum_{x\in\Lambda}\nu_x^2 + \overline{(1-|\widehat{\nu}(p)|^2)a_p},\qquad \widehat{\nu}(p):=\sum_{x\in\Lambda}\nu_x e^{ip\cdot x}.
+\end{equation}
+Taking $\nu$ uniform on $\{-1,0,1\}^3$ gives $\widehat{\nu}(p)=\prod_{i=1}^3(1+2\cos p_i)/3$. Each squared factor lies in $[0,1]$ and satisfies $1-((1+2\cos p_i)/3)^2\le \frac{4}{3}(1-\cos p_i)$, so telescoping the product yields $1-|\widehat{\nu}(p)|^2\le 4(1-\gamma_p)$. Substituting into~\eqref{eq:var_nu} and passing to the limit gives
+\[
+r \le \frac{1}{27} + 4\frac{r-g}{r} \le \frac{1}{27} + \frac{8s}{0.995} < \frac{1}{8}\qquad (0<s\le 0.01).
+\]
+This automatically puts $r$ strictly inside $(0,1/8)$ (excluding half filling without needing the zero-field trial), so \cref{sec:proof_main} applies with $h=2r$ using only the analytic radial inequalities of \cref{lem:int10}.
+
+To show $r\to 0$ as $s\downarrow 0$, take $\nu$ uniform on a fixed cube $\{0,\dots,\ell-1\}^3$ ($L\ge\ell$). Expanding $1-|\widehat{\nu}(p)|^2$ as the average of $\frac{1}{2}|1-e^{ip\cdot(x-y)}|^2$ and telescoping each coordinate into at most $\ell-1$ unit steps gives $1-|\widehat{\nu}(p)|^2\le 9(\ell-1)^2(1-\gamma_p)$, hence $r\le \ell^{-3}+18(\ell-1)^2 s/0.995$. Sending $s\downarrow 0$ and then $\ell\to\infty$ proves $r\to 0$. Since $T\le 0.027\,r^{4/5}=o(r^{2/3})$, the uniformity of $m/r\to 1$ follows from \cref{thm:dilute} below.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:dilute}]
+At fixed $T>0$ and finite $L$, $\rho(u)$ is continuous with derivative $\partial_u\rho=-\Var(N)/(VT)<0$, satisfies $\rho(0)=1/2$, and tends to $0$ as $u\to\infty$, so for every target $r\in(0,1/2)$ a unique finite-volume field $u_L>0$ achieves exact density $r$. For any sequence $u_L\ge 0$ with $\rho\to r>0$, comparing with the vacuum state gives $(u_L-6)\rho+6E\le TS/V\le T\log 2$, so $(u_L)$ is bounded. Pass to a convergent subsequence $u_L\to u$. For $T>0$, apply~\eqref{eq:ent2} at $\theta=2T$ inside both the vacuum comparison and the second bound of~\eqref{eq:var1}; the kinetic term $3(\rho-G)$ cancels half of $6E$ (and half of $E$ in~\eqref{eq:var1}), yielding
+\begin{equation}\label{eq:dil12}
+(u-6)_+\le \frac{2^{3/2}}{6}\frac{T^{5/2}}{r},\qquad r-g\le 2r^2 + \frac{2^{3/2}}{18}T^{5/2}.
+\end{equation}
+At $T=0$, the vacuum and product trials directly give $(u-6)_+=0$ and $r-g\le r^2$.
+
+On the support of $f$,~\eqref{eq:Mp} and the elementary bound $z=1-4\rho+4\langle n_0 n_{e_1}\rangle\ge 1-4\rho$ give
+\[
+M_p \le 12g + (6+(u-6)_+)(1-2r) - 6(1-h)(1-4r) \le 24r + 6h + (u-6)_+.
+\]
+First take $h:=0.4\,r^{2/3}\le 1/4$ and $\lambda:=h^2 r^{-2/3}$. For $r\le 10^{-6}$ and $T\le r^{2/3}$,~\eqref{eq:dil12} gives $24r+(u-6)_+\le 2h$, so $M_*\le 8h$. Dividing~\eqref{eq:occ9} by $h$ and using $g\le r$ together with the analytic radial bounds $I(h)<0.098\,h^{5/2}$ and $K(h)<0.14\,h^{5/2}$ from \cref{lem:int10} yields
+\begin{equation}\label{eq:dil13}
+r - m \le \frac{r-g}{h} + \Bigl(\frac{3}{4}+\frac{2\sqrt{8}\cdot 0.098}{3\sqrt{3}}\Bigr)r^{1/3}h + 0.105\,T r^{2/3} h^{-1/2}.
+\end{equation}
+Dividing by $r$, the three terms are bounded by $5r^{1/3}+2^{3/2}/7.2<0.444$, $0.343$, and $0.167$ respectively, summing to $<0.96$, hence $m\ge 0.04\,r$. The Fourier truncation argument of \cref{sec:proof_main} applies with a finite upper bound on $12G+u_L D+6$ by boundedness of $(u_L)$, establishing~\eqref{eq:odlro_limit}.
+
+Finally, \leavevmode\phantomsection\label{nt:eta_dil}fix $\eta\in(0,1)$ and set $h:=\eta r^{2/3}$, $\lambda:=h^2 r^{-2/3}$. As $r\downarrow 0$ with $T=o(r^{2/3})$,~\eqref{eq:dil12} implies $24r+(u-6)_+=o(h)$, so $M_*\le 8h$ and~\eqref{eq:dil13} hold eventually. Dividing~\eqref{eq:dil13} by $r$, the first and third terms vanish while the middle term is at most $0.858\,\eta$. Since $m\le r$, letting $\eta\downarrow 0$ proves $m/r\to 1$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:prescribed}]
+Existence of finite-volume fields for $T>0$ was proved in \cref{thm:dilute} (take $u=0$ at $r=1/2$). For $r\le 10^{-6}$, \cref{thm:dilute} applies directly. For $10^{-6}<r\le 1/2$, we have $T\le 0.004\cdot 10^{4/5}r^{4/5}<0.0253\,r^{4/5}$. The vacuum comparison and~\eqref{eq:dil12} give bounded fields and $(u-6)_+<0.00005\,r$ for every subsequential field limit $u$. Because the product comparison at $q=\rho$ in~\eqref{eq:var1} cancels the field,~\eqref{eq:G0_g} holds unchanged. In~\eqref{eq:AB_def} we replace $B(r,h)$ by $B(r,h)+0.00001$ to absorb $(u-6)_+$. Since $B\ge 1.5$ everywhere on $(0,1/2]$,~\eqref{eq:lem10} persists with $0.916$ replacing $0.915$ (as $0.915^3(1+0.00001/1.5)<0.916^3$). Setting $\lambda=0.916\,P/(3C)$ in \cref{sec:proof_main} gives
+\[
+hm \ge (0.084\cdot 0.9 - 2.5\cdot 0.0253)r^2 > 0.012\,r^2,
+\]
+and dividing by $h\le 2.1\,r$ yields $m\ge 0.004\,r$. At $T=0$, the vacuum and product trials directly give $u\le 6$, $g\ge G_0$, and zero thermal cost, giving the same conclusion for any sequence of fields with limiting minority density $r$.
+\end{proof}
+
+\section{Canonical condensation and neutral equilibrium uniqueness}\label{sec:canonical}
+
+Throughout this section we work on $\Z^d$ with $d\ge 2$ for \cref{thm:uniqueness}, specializing to $d=3$ for \cref{thm:canonical}.
+
+\subsection{Strict finite-graph convexity of canonical ground energies}\label{sec:convexity}
+\leavevmode\phantomsection\label{nt:HnZnEn}Write $H_n$ for the restriction of $H_0$ to total particle number $n$, $Z_n:=\Tr_n e^{-\beta H_0}$, and $E_n:=\min\spec(H_n)$. In two copies, the folded total-number projection onto $n_1+n_2=2n$ is diagonal in the rung basis~\eqref{eq:rung}, yielding an exact convolved current bound
+\[
+8\sum_p \sin^2 p_i \int_0^\beta \E[U_a(v)W_{2n-a}(v)]\,dv \le 4V\,\E[G_a],
+\]
+where $\E$ averages over splits $(a,2n-a)$ with weights $\propto Z_a Z_{2n-a}$. However, the single-copy sector projector $P_{n,n}$ onto $(n,n)$ has negative off-diagonal folded entries (already $\langle c,d'|P_{1,1}|d',c\rangle=-1/2$ on two sites), obstructing a direct thermal two-copy isolation of $(n,n)$. At $T=0$, strict midpoint convexity overcomes this completely.
+
+\begin{lemma}[Strict sector convexity on any connected graph]\label{lem:convex}
+On any finite connected graph with positive edge hoppings, $2E_n<E_{n-1}+E_{n+1}$ for every $1\le n\le V-1$. More generally, at fixed total particle number $2n$ in two copies, only the balanced split $(n,n)$ minimizes $E_a+E_{2n-a}$.
+\end{lemma}
+
+\begin{proof}
+In each sector $n$, replacing amplitudes of a ground vector by their moduli does not increase the energy, and connectivity of the sector graph (edge transpositions generate all vertex permutations by swapping along paths) together with positivity of $-H_0$ propagates any zero along all moves. Hence each $H_n$ has a unique, strictly positive ground vector $\psi_n$.
+
+Suppose an unequal split $(a,b)$ with $a+b=2n$, $a\neq b$ minimized $E_a+E_b$. Expressed in the folded rung basis~\eqref{eq:rung}, the product vector $\psi_a\otimes\psi_b$ vanishes identically on every configuration containing only $e$ and $f$ (which all have equal copy numbers), yet has strictly positive overlap with any configuration obtained from a supporting occupation configuration by replacing every single ($|10\rangle$ or $|01\rangle$) with $c$. Taking entrywise moduli of $\psi_a\otimes\psi_b$ in the rung basis yields a nonnegative vector $\Phi$ that still minimizes $H_0^{(1)}+H_0^{(2)}$ at total number $2n$ (by~\eqref{eq:hop_rung}), vanishes on all $e,f$ configurations, and is strictly positive on an $e,f,c$ configuration (which necessarily has an even number of $c$'s). Since $\Phi$ is a nonnegative eigenvector of the folded Hamiltonian, strict positivity propagates along every positive folded move: swapping $c$ past $e$ and $f$ along a shortest path brings pairs of $c$'s adjacent, and $P_{c,x}^\dagger P_{c,y}|cc\rangle=|fe\rangle$ eliminates them in pairs until an all-$e,f$ configuration is reached with strictly positive amplitude, a contradiction.
+\end{proof}
+
+By \cref{lem:convex}, the increments $E_{n-1}-E_n$ are strictly decreasing, so any $u\in(E_n-E_{n+1},E_{n-1}-E_n)$ selects the unique canonical sector $n$ as the unrestricted ground state of $H_0+uN$ (with $u\ge 0$ for $n\le V/2$ by particle--hole symmetry).
+
+\subsection{Equilibrium states and extremal spatial averaging}\label{sec:eqstates}
+\leavevmode\phantomsection\label{nt:eqface}Represent infinite-volume translation-invariant states $\omega$ on $\Z^d$ as consistent families of finite-volume density matrices on cubes $Q_j:=[0,j)^d\cap\Z^d$, a compact convex set under local convergence. By strong subadditivity (specifically subadditivity $S(R_{AB})\le S(R_A)+S(R_B)$ from Klein's inequality against $R_A\otimes R_B$), the entropy density $\sigma(\omega):=\lim_{j\to\infty}S(\omega|_{Q_j})/j^d=\inf_j S(\omega|_{Q_j})/j^d$ exists, is upper semicontinuous, satisfies $\limsup_{L\to\infty}S(\omega_L)/V\le\sigma(\omega)$ along locally convergent periodic sequences, and is affine on finite mixtures (by concavity and the mixing-entropy upper bound from operator monotonicity of $\log$). The specific free energy functional $\mathcal{F}(\omega):=e(\omega)-T\sigma(\omega)$ attains its minimum $f(u)$ on a nonempty compact convex face of equilibrium states, and $f(u)$ equals the thermodynamic limit of periodic finite-volume minima per site (by restricting a minimizer to $Q_j$ with $O(1/j)$ wrap-bond cost for the upper bound, and entropy upper semicontinuity for the lower bound). The same holds for the doubled two-layer system under joint translations; products of single-copy minimizers minimize the two-layer free energy, and local folding preserves this property.
+
+For any extreme minimizer $\omega$ and any local operator $A$, let $A_j$ denote the spatial average of translates of $A$ supported inside $Q_j$. Then
+\begin{equation}\label{eq:avg16}
+\lim_{j\to\infty}\omega(A_j^2) = \omega(A)^2.
+\end{equation}
+To verify~\eqref{eq:avg16}, assume first $A=A^\dagger$ with $\|A\|\le 1$. On $R:=\omega|_{Q_j}$ perform the two-outcome measurement \leavevmode\phantomsection\label{nt:Dpm}$D_\pm:=((1\pm A_j/2)/2)^{1/2}$, with probabilities $p_\pm:=\omega(D_\pm^2)\ge 1/4$ and post-measurement states $R_\pm:=D_\pm R D_\pm/p_\pm$. Pinching the isometric image $\psi\mapsto(D_+\psi,D_-\psi)$ by averaging over the sign flip of the second block increases entropy, giving $\sum_\pm p_\pm S(R_\pm)\ge S(R)-\log 2$. For every fixed local $B$, $\|[A_j,B]\|=O_B(j^{-d})$ uniformly over translates in $Q_j$, hence $\|[D_\pm,B]\|=O_B(j^{-d})$ by the absolutely convergent binomial series for $(1\pm x)^{1/2}$ on $|x|\le 1/2$. Periodically averaging $R_\pm$ over $Q_j$ weakly increases entropy and produces two sequences whose weighted mixture tends locally to $\omega$ with free energy $\le f+o(1)$. Every subsequential limit of each branch therefore minimizes $\mathcal{F}$, and extremality forces both limits to equal $\omega$. Thus $\Tr(R_\pm A_j)\to\omega(A)$, and $p_+\Tr(R_+ A_j)=\omega(A_j)/2+\omega(A_j^2)/4$ proves~\eqref{eq:avg16} for Hermitian $A$. Writing a general $A-\omega(A)=U+iV$ with centered Hermitian $U,V$ gives $\omega(U_j^2),\omega(V_j^2)\to 0$ and $|\omega(U_j V_j)|\le\sqrt{\omega(U_j^2)\omega(V_j^2)}\to 0$, proving~\eqref{eq:avg16} in full generality. Moreover, any continuous real linear functional on the compact face attains its extrema at extreme points (by iteratively maximizing a countable separating list of real matrix coordinates).
+
+\subsection{Short-time imaginary-time sign comparison and proof of Theorem~\ref{thm:uniqueness}}\label{sec:sign}
+
+\begin{lemma}[Local sign comparison at $T\ge 0$]\label{lem:sign}
+In either the single-copy occupation basis or the two-copy folded rung basis on $\Z^d$ ($d\ge 2$), let $\alpha,\alpha'$ be configurations on a finite cube $W$ connected by a path of internal hopping moves. Then in every translation-invariant minimizing state $\omega$ at $T\ge 0$, the reduced matrix element $\omega(|\alpha\rangle\langle\alpha'|)$ is real and nonnegative.
+\end{lemma}
+
+\begin{proof}
+\leavevmode\phantomsection\label{nt:Ksign}Write $K_0:=-H$ for the negative periodic Hamiltonian (including the field term); its off-diagonal entries are nonnegative. Assuming $\alpha\neq\alpha'$, set $E_{\alpha\alpha'}:=|\alpha\rangle\langle\alpha'|$ and test each of the three Hermitian operators
+\[
+A=-(E_{\alpha\alpha'}+E_{\alpha\alpha'}^\dagger),\qquad A=\pm i(E_{\alpha\alpha'}-E_{\alpha\alpha'}^\dagger),
+\]
+all sharing entrywise modulus $B_{\alpha\alpha'}:=E_{\alpha\alpha'}+E_{\alpha\alpha'}^\dagger$ of operator norm $1$. Pack $M$ disjoint translates $W_1,\dots,W_M$ of $W$ into the periodic torus with at least one unused lattice layer separating every pair of cubes, so that $M/V\to c_W>0$. Put $K_\delta:=K_0+\delta\sum_{j=1}^M A_j$ for $\delta>0$.
+
+\leavevmode\phantomsection\label{nt:KW}Fix $\tau>0$ and let $K_W$ consist of all site terms and internal hopping bonds of $W$. Both $K_W$ and $K_W+\delta A$ are block diagonal on connected components of $W$. On the component of $\alpha,\alpha'$, every entry of $\exp(\tau K_W)$ is strictly positive. At $\delta=0$, the first derivative $\int_0^\tau e^{(\tau-s)K_W}A e^{sK_W}\,ds$ is entrywise nonpositive for $A=-(E_{\alpha\alpha'}+E_{\alpha\alpha'}^\dagger)$ and purely imaginary for $A=\pm i(E_{\alpha\alpha'}-E_{\alpha\alpha'}^\dagger)$; off that component $A=0$. Hence, by finite dimensionality, there exists $C_\tau>0$ (independent of $V$) such that entrywise
+\begin{equation}\label{eq:tau17}
+\bigl|\exp\bigl(\tau(K_W+\delta A)\bigr)\bigr| \le (1+C_\tau\delta^2)\exp(\tau K_W)
+\end{equation}
+for all sufficiently small $\delta>0$.
+
+Set $\beta=k\tau$ with integer $k\ge 1$. Decompose $K_0=K_{\mathrm{int}}+P$, where $P$ is the sum of all bonds crossing between the packed cubes and their complement; because cubes are separated by an unused layer, each crossing bond is assigned unambiguously to a unique cube $W_j$, and the summed operator norms of crossing bonds incident to any cube is bounded by a constant $D_W$. Expand $e^{\beta K_\delta}$ in a Duhamel series with respect to $P$:
+\[
+e^{\beta K_\delta} = \sum_{l=0}^\infty \int_{0<t_1<\cdots<t_l<\beta} e^{(\beta-t_l)K_{\mathrm{int},\delta}} P e^{(t_l-t_{l-1})K_{\mathrm{int},\delta}}\cdots P e^{t_1 K_{\mathrm{int},\delta}}\,d^l t.
+\]
+Partition $[0,\beta]$ into $k$ intervals $I_r=[(r-1)\tau,r\tau]$. Conditional on the crossing-bond times and labels, any cube $W_j$ untouched by $P$ during $I_r$ evolves across $I_r$ by the full internal factor $\exp(\tau(K_{W_j}+\delta A_j))$, whose entrywise modulus is bounded by $(1+C_\tau\delta^2)e^{\tau K_{W_j}}$ via~\eqref{eq:tau17}. In every touched pair $(j,r)$, expand $\delta A_j$ inside $I_r$ into ordered Duhamel insertions and replace $A_j$ by its entrywise modulus $B_{\alpha\alpha',j}$. Because all unperturbed factors and crossing bonds are entrywise nonnegative, taking entrywise moduli yields an upper bound on $\Tr e^{\beta K_\delta}$ with overall prefactor at most $(1+C_\tau\delta^2)^{Mk}$.
+
+In the resulting positive sum, let $S\subset\{1,\dots,M\}\times\{1,\dots,k\}$ be the set of pairs $(j,r)$ carrying at least one test insertion $\delta B_{\alpha\alpha',j}$. Every $(j,r)\in S$ is touched by at least one crossing bond during $I_r$; mark one such crossing bond per pair $(j,r)\in S$. Summing over all choices of marks overcounts by at least $1$. Holding $S$, the marked crossing bonds/times, and the test insertion times fixed, the remaining unmarked crossing bonds are unrestricted and re-sum in every gap back to the full unperturbed propagator $e^{sK_0}$. Thus each term reduces to the trace of an interleaved product of positive propagators $e^{s_m K_0}$ (with $\sum s_m=\beta$) and inserted operators $O_m$ (marks and $\delta B_{\alpha\alpha',j}$'s).
+
+We claim that any such trace satisfies $|\Tr(e^{s_1 K_0}O_1\cdots e^{s_r K_0}O_r)|\le (\prod_m \|O_m\|)\Tr e^{\beta K_0}$. Indeed, by singular value decomposition, the product of the $l$ largest singular values of a matrix equals the operator norm of its $l$-th exterior power. Submultiplicativity bounds that product for the whole word by $(\prod_m\|O_m\|)^l$ times the corresponding product for $e^{\beta K_0}$ (since all $e^{s_m K_0}$ commute with identical eigenvalue ordering). Thus $\sum_{i=1}^l \log\sigma_i\le \sum_{i=1}^l\log(c_{\mathrm{sv}}\lambda_i)$ for every $l\ge 1$, where \leavevmode\phantomsection\label{nt:csign}$c_{\mathrm{sv}}:=\prod_m\|O_m\|$ and $\lambda_i$ are the eigenvalues of $e^{\beta K_0}$. For every $y\in\R$, $\sum_i(\log\sigma_i-y)_+=\max_{0\le l}(\sum_{i=1}^l\log\sigma_i-ly)\le \sum_i(\log(c_{\mathrm{sv}}\lambda_i)-y)_+$; integrating against $e^y\,dy$ over $\R$ yields $|\Tr(\cdots)|\le \sum_i\sigma_i\le c_{\mathrm{sv}}\sum_i\lambda_i=c_{\mathrm{sv}}\Tr e^{\beta K_0}$.
+
+For each $(j,r)\in S$, integrating over the marked crossing bond time in $I_r$ (bound $\tau D_W$) and over $l\ge 1$ ordered test times in $I_r$ (bound $\sum_{l\ge 1}(\delta\tau)^l/l!=e^{\delta\tau}-1$), and summing over all interleavings and subsets $S$ yields
+\begin{equation}\label{eq:duhamel18}
+\frac{1}{\beta M}\log\frac{\Tr e^{\beta K_\delta}}{\Tr e^{\beta K_0}} \le \frac{\log(1+C_\tau\delta^2)}{\tau} + D_W(e^{\delta\tau}-1).
+\end{equation}
+At $T=0$, sending $k\to\infty$ at fixed $V$ and $\tau$ yields the same upper bound on the shift of the largest eigenvalue of $K_\delta$ divided by $M$. Testing the perturbed variational principle for $H_\delta=-K_\delta=H-\delta\sum_{j=1}^M A_j$ with the cubic restriction of the unperturbed minimizer $\omega$ (whose unperturbed excess is $o(V)$ by \cref{sec:eqstates} and whose linear gain is $\delta M\omega(A)$), sending $V\to\infty$ in~\eqref{eq:duhamel18}, dividing by $\delta$, and letting $\delta\downarrow 0$ at fixed $\tau$ gives $\omega(A)\le D_W\tau$. Letting $\tau=\beta/k\downarrow 0$ at fixed $T>0$ (or arbitrary $\tau\downarrow 0$ at $T=0$) gives $\omega(A)\le 0$ for all three tests $A$, proving $\omega(E_{\alpha\alpha'})\in[0,\infty)$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:uniqueness}]
+For one copy, any two equal-number occupation configurations on a cube are connected by hopping transpositions, so \cref{lem:sign} makes every neutral local matrix element of any minimizing state real (also on arbitrary finite subsets by tracing out a containing cube).
+
+For two copies in the folded basis~\eqref{eq:rung}, call $e$ and $f$ \emph{blanks}. Adapting~\cite[Lemma~5]{Misaki26}, on any cube of side $\ge 2$ in dimension $d\ge 2$, all configurations containing at least one blank with a given total particle number and given parity of the count of $d'$ symbols lie in a single connected component of internal folded moves. Indeed, a blank swaps with any single ($c$ or $d'$) in one move and $ef\leftrightarrow fe$ via $cc$. To transpose two adjacent singles at $x,y$, choose a plaquette $(x,y,w,z)$ in cyclic order; the complement of $\{x,y\}$ in the cube is connected (in transverse dimension $\ge 2$, detour around the excluded point on squares; in transverse dimension $1$, side $\ge 3$ uses an unaffected layer while side $2$ leaves the opposite edge intact), so route a blank to $z$ avoiding $x,y$, cycle the plaquette to transpose $x,y$ while restoring $w$ (if $w$ is blank, cycle and swap; if $w$ is single, it matches either $x$ or $y$), and undo the route. Permuting arbitrary sites lets us convert adjacent equal singles $cc$ or $d'd'$ into $ef$ until at most one $c$ and one $d'$ remain, uniquely determined by total number and $d'$-parity. An all-single configuration with an adjacent equal pair also enters this component; the only isolated configurations are the two alternating $c/d'$ checkerboards.
+
+Consequently, in any translation-invariant folded minimizer $\omega$, every local matrix element $\omega(|\alpha\rangle\langle\alpha'|)$ on a finite support $X$ with equal total particle number and equal $d'$-parity is real and nonnegative. Indeed, extend $(\alpha,\alpha')$ identically by $\gamma$ outside $X$ in growing cubes $Q_L$. If $\alpha\neq\alpha'$, at most one of $\alpha\gamma,\alpha'\gamma$ can be a global checkerboard; the other agrees with a checkerboard outside $X$ and has a nonempty finite defect inside $X$. Such a defective cylinder has infinitely many pairwise disjoint even-sublattice translates of equal probability, so its diagonal probability vanishes as $L\to\infty$. By Cauchy--Schwarz for $\omega|_{Q_L}$, the at most four checkerboard-extension terms vanish as $L\to\infty$, while every other extension is real nonnegative by \cref{lem:sign}.
+
+Now let $\omega$ be an \emph{extreme} folded minimizer, and let $A$ be a local folded matrix unit of equal total number and \emph{opposite} $d'$-parity. For any two disjoint translates $A_x,A_y$, their product $A_x A_y$ preserves total number and has \emph{even} $d'$-parity change, hence $\omega(A_x A_y)\ge 0$. Overlapping pairs in $A_j^2$ have fraction $O_A(j^{-d})$, so~\eqref{eq:avg16} gives $\omega(A)^2=\lim_{j\to\infty}\omega(A_j^2)\in[0,\infty)$, forcing $\omega(A)\in\R$. Applying the extreme-point principle of \cref{sec:eqstates} to $\operatorname{Im}\omega(A)$ extends reality of $\omega(A)$ to \emph{all} folded minimizers.
+
+Finally, \leavevmode\phantomsection\label{nt:omega12}let $\omega_1,\omega_2$ be any two single-copy minimizers at field $u$ and temperature $T$, and fold their product $\omega_1\otimes\omega_2$. Let $O$ be any real occupation-basis matrix unit preserving particle number. Complex conjugating the rung basis~\eqref{eq:rung} fixes $e,c,f$ and negates $d'$, which swaps the two copies. Hence the folded matrices of $O\otimes 1$ and $1\otimes O$ are entrywise complex conjugates, so $O\otimes 1-1\otimes O$ is a purely imaginary combination of number-preserving folded matrix units. By the reality result just proved, $(\omega_1\otimes\omega_2)(O\otimes 1-1\otimes O)=\omega_1(O)-\omega_2(O)$ is purely imaginary. Yet $\omega_1(O)$ and $\omega_2(O)$ are both real by the single-copy result, so $\omega_1(O)=\omega_2(O)$. Linearity gives full neutral agreement.
+
+For continuity of $f'(u)$, \leavevmode\phantomsection\label{nt:uk}let $u_k\to u$. Any local limit of minimizers at $u_k$ minimizes at $u$ (by lower semicontinuity of $\mathcal{F}$ and $|f(u_k)-f(u)|\le |u_k-u|$), so neutral agreement identifies its unique density $q(u)$. Comparing minimizers at $u$ and $v$ bounds the difference quotient $(f(v)-f(u))/(v-u)$ between $q(u)$ and $q(v)$, proving $f\in C^1(\R)$ with $f'(u)=q(u)$.
+\end{proof}
+
+\subsection{Buffered canonical trial state and proof of Theorem~\ref{thm:canonical}}\label{sec:canonical_proof}
+
+\begin{proof}[Proof of \cref{thm:canonical}]
+Fix $q\in(0,1)$ and $T>0$. For each side $\ell\ge 3$, choose the grand canonical field $u_\ell$ making the periodic density on $(\Z/\ell\Z)^3$ exactly $q$. By vacuum comparison on the minority side ($S/V\le\log 2$), $(u_\ell)$ is bounded; extract a subsequence $u_{\ell_j}\to u$. Every local limit along this subsequence minimizes at $u$ and has density $q$.
+
+We show that the canonical minimal free energy per site at particle number $n_L$ ($n_L/V\to q$) and field $u$ converges to $f(u)$. The unrestricted minimum gives the lower bound. For the upper bound, fix one $\ell=\ell_j$, set $v:=\ell^3$, let $p_a$ ($0\le a\le v$) be the tuned Gibbs probabilities of particle sector $a$ at field $u_\ell$, and let $F_{\ell,a}(u)$ be the canonical total free energy of sector $a$ at field $u$. Because the tuned grand canonical state is the direct sum $\bigoplus_a p_a\rho_{\ell,a}$, expanding the entropy of a direct sum gives
+\begin{equation}\label{eq:can19}
+\frac{1}{v}\sum_{a=0}^v p_a F_{\ell,a}(u) \le f_\ell(u_\ell) + (u-u_\ell)q + \frac{T\log(v+1)}{v},
+\end{equation}
+where $f_\ell$ is the periodic unrestricted minimum per site. \leavevmode\phantomsection\label{nt:epsJ}Fix $\varepsilon\in(0,1)$ and pack $J_{\mathrm{pack}}:=\lfloor(1-\varepsilon)\lfloor L/\ell\rfloor^3\rfloor$ disjoint $\ell$-cubes inside $(\Z/L\Z)^3$. Assign $\lfloor J_{\mathrm{pack}} p_a\rfloor$ cubes the canonical Gibbs matrix of sector $a$. As $L\to\infty$ at fixed $\ell$, the unused buffer sites have limiting fraction $\varepsilon$ and the particle discrepancy $n_L-\sum_a a\lfloor J_{\mathrm{pack}}p_a\rfloor$ divided by the buffer site count tends to $q\in(0,1)$ (since $\sum a p_a=vq$). Thus for all sufficiently large $L$ the discrepancy is filled exactly by a deterministic occupation configuration on the buffer. Taking the product state, entropies add, dropping periodic wrap bonds and adding omitted lattice bonds costs $O(1/\ell+\varepsilon)+o_L(1)$ per site, the buffer field costs $|u|(\varepsilon+o_L(1))$, and rounding $\lfloor J_{\mathrm{pack}}p_a\rfloor$ costs $o_L(1)$. Inserting~\eqref{eq:can19} and sending $L\to\infty$, then $\ell_j\to\infty$, then $\varepsilon\downarrow 0$ proves that the canonical free energy per site converges to $f(u)$.
+
+Hence the translation-invariant canonical Gibbs states form a sequence of approximate unrestricted minimizers at field $u$. By \cref{sec:eqstates} and \cref{thm:uniqueness}, every local limit agrees with the tuned grand canonical subsequence on all neutral observables (and charged observables vanish identically by number conservation), proving full local convergence of the canonical states. At $T=0$, the exact same buffered packing works using the single canonical sector $n_\ell$ selected by \cref{lem:convex} with $n_\ell/v\to q$ (choosing the buffer filling $q+(1-\varepsilon)(q-n_\ell/v)/\varepsilon\in(0,1)$ for large $\ell$).
+
+Applying \cref{thm:dilute} and \cref{cor:prescribed} to the tuned grand canonical subsequence immediately transfers the pointwise lower bound~\eqref{eq:canonical_odlro} and the dilute limit $m_{\mathrm{loc}}/r\to 1$. At $T=0$, every subsequence of canonical boxes admits a further subsequence selected by grand canonical fields via \cref{lem:convex}, along which \cref{sec:proof_main} identifies $\lim m_L = m_{\mathrm{loc}}$, proving convergence of the full sequence $m_L\to m_{\mathrm{loc}}$. At $T>0$, for observation cubes $Q_j$, the averaged correlation \leavevmode\phantomsection\label{nt:Mj}$M_j:=|Q_j|^{-2}\sum_{x,y\in Q_j}b_x^\dagger b_y$ satisfies $\lim_{j\to\infty}\lim_{L\to\infty}\langle M_j\rangle_{n_L,T}=m_{\mathrm{loc}}$; writing $\langle M_j\rangle$ as the integral of the continuous kernel $||Q_j|^{-1}\sum_{x\in Q_j}e^{ip\cdot x}|^2$ against the momentum measure $\sum_p(a_p/V)\delta_p$ and applying bounded convergence identifies the zero-momentum atom of mass $m_{\mathrm{loc}}$. Finally, replacing the torus by an open box or adding number-preserving perturbations of norm $o(V)$ changes the canonical minimum by $o(V)$; periodically translation-averaging the actual state preserves periodic energy and weakly increases entropy, producing approximate minimizers whose spatially averaged fixed-window expectations converge to the same limit.
+\end{proof}
+
+\section{Benchmarks, conditional finite-box test, and optical-lattice forecast}\label{sec:optics}
+
+All floating-point computations in this section are independent diagnostics or experimental planning forecasts; only the exact integer calculation of \cref{lem:int10} enters the proofs.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_bounds.pdf}
+\caption{\textbf{(a)} Unconditional condensation temperature region $T\le 0.015\,s^{4/5}$ (\cref{thm:main}), highlighting the purely analytic near-saturation window $5.88\le |\mu|/t<6$ (\cref{thm:analytic_sat}). \textbf{(b)} Conditional finite-box moment lower bound~\eqref{eq:occ9} on odd periodic cubic boxes $L=21,41$ for illustrative equilibrium inputs $\rho=0.250, G=0.192, z=0.200, u=3.00$ (solid: nominal; dashed: worst-case error box $\pm 0.005,\pm 0.003,\pm 0.020,\pm 0.05$ and $\pm 0.02$ on $T$).}
+\label{fig:bounds}
+\end{figure}
+
+\subsection{Conditional finite-box moment test and exact trace verification}\label{sec:benchmarks}
+Inequality~\eqref{eq:occ9} acts directly as a finite-volume certification criterion on odd periodic boxes when local equilibrium moments $(\rho,G,z,u,T)$ are known within simultaneous error intervals. \Cref{fig:bounds}(b) illustrates a sensitivity scan at hypothetical inputs $\rho=0.250$, $G=0.192$, $z=0.200$, $u=3.00$ (with error box $\Delta\rho=0.005$, $\Delta G=0.003$, $\Delta z=0.020$, $\Delta u=0.05$, $\Delta T=0.02$), optimizing $(h,\lambda)$ over $h\in\{1/40,\dots,1\}$ and $\lambda>0$ on the discrete grid. At $T=0.20$ and $L=21$,~\eqref{eq:occ9} certifies $a_0/V\ge 0.0260$ nominally and $\ge 0.01345$ across the entire error box (at $h=0.60, \lambda\approx 0.212$); at $L=41$, the corresponding certified bounds are $0.02283$ and $0.01023$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_benchmarks.pdf}
+\caption{\textbf{(a)} Independent exact diagonalization check of the thermal current inequality~\eqref{eq:curr7} (2D form with right-hand side $G/2$ and $M_p=8G+uD-4\gamma_p z$) on the $3\times 3$ periodic square lattice (512 states) across $u\in[0,4.5]$ and $T\in\{0.15,0.65,1.30\}$: exact thermal integral ratio (solid) and eq.~\eqref{eq:curr7} lower bound (dotted) lie strictly below $1$. \textbf{(b)} Prescribed-filling unconditional temperature floor $T\le 0.004\,r^{2/3}$ (\cref{cor:prescribed,thm:canonical}) and analytic dilute window $T\le r^{2/3}$ (\cref{thm:dilute}).}
+\label{fig:benchmarks}
+\end{figure}
+
+To verify the spectral algebra of \cref{prop:current} independently, \texttt{code/make\_figures.py} performs full exact diagonalization of the $3\times 3$ periodic square lattice ($2^9=512$ states across particle sectors $N=0,\dots,9$) and evaluates the imaginary-time integral via 64-node Gauss--Legendre quadrature (\cref{fig:benchmarks}(a)). Across $19$ uniform fields $u\in[0,4.5]$ at $T=0.15,0.65,1.30$, the exact integral ratio and the spectral lower bound stay strictly below $1$ (maximum integral ratio $0.20693$), while the sum rules $c_p-a_p=D$ and $M_p=8G+uD-4\gamma_p z$ hold to machine precision ($<10^{-13}$).
+
+\subsection{Optical-lattice $^4\mathrm{He}^*$ detection protocol and forecast}\label{sec:optical_protocol}
+Three-dimensional single-atom momentum-space reconstruction has been demonstrated with metastable helium ($^4\mathrm{He}^*$) released from a $1550\,\mathrm{nm}$ cubic optical lattice ($a=775\,\mathrm{nm}$, $E_R/h_{\mathrm{P}}=20.7\,\mathrm{kHz}$, $\sim 325\,\mathrm{ms}$ time of flight, $25(5)\%$ detection efficiency)~\cite{Cayla18,Cayla20}. A flat-box realization with calibrated $t/h_{\mathrm{P}}\sim 100\,\mathrm{Hz}$ ($t/k_B\simeq 4.80\,\mathrm{nK}$) and strong on-site repulsion $U/t\gtrsim 50$ can scan matched central densities near $\rho=1/4$ and particle--hole conjugate $\rho=3/4$ over odd box sides $L\in[9,41]$ (roughly $182$ to $17{,}230$ atoms at $\rho=1/4$). Note that the unconditional theoretical floor of \cref{thm:main} at $u=3$ corresponds to $T\simeq 0.00495$ ($\sim 24\,\mathrm{pK}$), whereas initial measurements at $T=0.2$--$1.0$ ($0.96$--$4.80\,\mathrm{nK}$) probe the conditional finite-box criterion~\eqref{eq:occ9} and coherence-length scaling outside the unconditional window.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_optics.pdf}
+\caption{\textbf{(a)} One-dimensional transverse momentum marginal at $L=21$ ($\sigma_x=0.002$) comparing coherent condensation ($A=0.50,\xi=\infty$), short-range coherence ($A=0.50,\xi=2$), and incoherent gas ($A=0$), with the integration window $|q_x|\le 1/(2L)$ shaded. \textbf{(b)} Three-dimensional window fraction $P_L$ versus odd box side $L=9,\dots,41$ for $\sigma=(0.002,0.002,0.008)$ with $\pm 20\%$ resolution bands.}
+\label{fig:optics}
+\end{figure}
+
+\leavevmode\phantomsection\label{nt:optq}For reduced momenta $q_i:=k_i/k_a$ ($k_a=2\pi/a$), let $P_L$ be the momentum fraction inside the three-dimensional box $|q_i|\le 1/(2L)$ ($i=1,2,3$). Modeling the open-cube one-body density matrix by $C_{xy}/\rho=(1-A)\delta_{xy}+A\exp(-\|x-y\|_1/\xi)$ with Gaussian momentum resolution $\sigma=(\sigma_1,\sigma_2,\sigma_3)$ in $q_i$ gives the closed-form forecast
+\begin{equation}\label{eq:PL}
+P_L = \frac{1-A}{L^3} + A\prod_{i=1}^3\frac{1+2\sum_{j=1}^{L-1}(1-j/L)e^{-j/\xi-2\pi^2\sigma_i^2 j^2}\sinc(j/L)}{L},
+\end{equation}
+where \leavevmode\phantomsection\label{nt:sinc}$\sinc(x):=\sin(\pi x)/(\pi x)$. \Cref{fig:optics} and \cref{tab:optics} show the resulting separation for $\sigma=(0.002,0.002,0.008)$ assuming $400$ shots, $5\%$ transfer efficiency, and $25\%$ detection efficiency (optimistic independent-count standard error $\sqrt{P_L(1-P_L)/N_{\mathrm{det}}}$). At $L=41$, even a weak long-range coherent amplitude $A=0.004$ separates cleanly from short-range correlations $\xi=2$ at $A=0.50$. Measuring $G$ via $\langle\cos(2\pi q_i)\rangle$ after Wannier-envelope calibration and $z=1-4\rho+4\langle n_0 n_{e_1}\rangle$ via site-resolved density correlations or calibrated density structure factors enables direct testing of~\eqref{eq:occ9} alongside the $P_L$ scaling.
+
+\begin{table}[t]
+\centering
+\caption{Optical detection window fraction $P_L$ from~\eqref{eq:PL} at $\rho=1/4$ with $\sigma=(0.002,0.002,0.008)$, $400$ shots, $5\%$ transfer, and $25\%$ detection efficiency.}
+\label{tab:optics}
+{\small
+\begin{tabular}{rrrrr}
+\toprule
+Side $L$ & Detections $N_{\mathrm{det}}$ & $A=0.50,\ \xi=\infty$ & $A=0.50,\ \xi=2$ & $A=0.004,\ \xi=\infty$ \\
+\midrule
+21 & 11{,}576 & $0.21765 \pm 0.00384$ & $0.002612 \pm 0.000474$ & $0.001848 \pm 0.000399$ \\
+41 & 86{,}151 & $0.18635 \pm 0.00133$ & $0.000422 \pm 0.000070$ & $0.001505 \pm 0.000132$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Open problems}\label{sec:open}
+Five concrete open questions are left open by the present proofs; in each case we record the exact step where our argument stops.
+\begin{enumerate}
+\item \emph{Finite-volume canonical zero-mode occupation $m_L$ at $T>0$.} \Cref{thm:canonical} proves $m_{\mathrm{loc}}=\lim_{|x|\to\infty}\lim_{L\to\infty}\langle b_0^\dagger b_x\rangle_{n_L,T}\ge b(r)$ at $T>0$ and full convergence $m_L\to m_{\mathrm{loc}}$ at $T=0$. At $T>0$, the two-copy rung projection $P_{n,n}$ onto equal individual copy numbers has negative off-diagonal entries (\cref{sec:convexity}), stopping a direct canonical version of~\eqref{eq:curr7} and leaving $\liminf_{L\to\infty}m_L>0$ in a fixed thermal canonical sector open.
+\item \emph{Eliminating the finite integer certificate on $1/8<r\le 1/2$.} \Cref{lem:int10} proves~\eqref{eq:lem10} analytically on $(0,1/8]$ and uses the exact $256^3$-cell rational certificate (\texttt{code/certificate.py}) on $(1/8,1/2]$, where the certified upper bound $0.755822<0.915^3=0.766061$ is tight near $k=38$. Giving a purely analytic upper bound on $I(h)$ across $(1/8,1/2]$ sharp enough to beat $1$ in~\eqref{eq:lem10} remains open.
+\item \emph{Ideal-gas critical temperature scaling $T_c(r)\asymp r^{2/3}$ with sharp prefactor and full field uniformity.} \Cref{cor:prescribed} achieves the ideal-gas exponent $T\le 0.004\,r^{2/3}$ across all fillings, while \cref{thm:main} uses $T\le 0.015\,s^{4/5}$ at fixed $\mu$ because the free-boson entropy bound~\eqref{eq:ent2} at $\theta=3s^{4/5}$ trades kinetic deficit against $\theta^{3/2}$. Upgrading the fixed-field bound to $T\propto s^{2/3}$ and bounding $T_c(r)/r^{2/3}$ sharply from below remain open.
+\item \emph{Finite on-site repulsion $U<\infty$ (soft-core Bose--Hubbard model) at general intermediate fillings.} The rung-basis positivity~\eqref{eq:hop_rung} and the identity $n_1-n_2=i(|c\rangle\langle d'|-|d'\rangle\langle c|)$ rely specifically on the two-state hard-core constraint $n_x\in\{0,1\}$. Extending positive-temperature condensation across all intermediate fillings to finite $U<\infty$ stops at the absence of an entrywise nonnegative two-copy current twist on higher on-site occupations.
+\item \emph{Positive-temperature two-dimensional Berezinskii--Kosterlitz--Thouless phase and three-dimensional condensate stiffness.} In $d=2$, the thermal integral $K(h)$ diverges logarithmically in the infrared (stopping~\eqref{eq:occ9} at $T>0$, though \cref{thm:uniqueness} holds for all $d\ge 2$ and $T\ge 0$). In $d=3$, proving a strictly positive helicity modulus / superfluid stiffness unconditionally throughout $|\mu|<6t$ and $T>0$ (complementing the conditional results of~\cite{DAmbrosio26}) remains open.
+\end{enumerate}
+
+\section*{Code and data availability}
+The exact integer-arithmetic certificate (\texttt{code/certificate.py}, output \texttt{code/certificate.txt}), a second independent exact-arithmetic cross-check (\texttt{code/verify\_certificate\_independent.py}), and the diagnostic numerical and figure-generation script (\texttt{code/make\_figures.py}) are available at \url{https://github.com/yspennstate/cubic-hardcore-bose-condensation}. A description of the Math Brain method is at \url{https://github.com/yspennstate/math-brain-public}. No external datasets are used. \Cref{thm:analytic_sat,thm:dilute,thm:uniqueness} require no numerical computation; \cref{thm:main,cor:prescribed,thm:canonical} rely on the exact integer calculation in \texttt{code/certificate.py} for $1/8<r\le 1/2$.
+
+\section*{Acknowledgments}
+This research was carried out within the Math Brain program~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}, a multi-agent research environment built and run with Claude, Codex, and Gemini agents, together with the public Math Brain Atlas (\url{https://yspennstate.github.io/math-brain/}). The author thanks the authors of~\cite{Goel26,MS26,Misaki26,DAmbrosio26,HLRU26} for making their preprints publicly available.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+The research reported here was carried out within a program studying AI-assisted mathematical discovery and proof auditing using Math Brain~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}. The author set the research direction, chose the project priorities, and oversaw the research workflow.
+
+A Codex agent (OpenAI, \texttt{gpt-6.3-astra}, high reasoning effort) drafted the mathematical proofs, the integer-certificate specification, and the optical-lattice protocol analysis. A Gemini agent (Google, Antigravity, \texttt{gemini-4-neon-xhigh}) implemented the integer-arithmetic certificate (\texttt{code/certificate.py}), the independent cross-check script (\texttt{code/verify\_\allowbreak certificate\_\allowbreak independent.py}), the $3\times 3$ diagnostic and figure script (\texttt{code/make\_figures.py}), and the LaTeX manuscript. Independent Claude agents (Anthropic, Sonnet~5.6) reviewed the manuscript and release compliance. No interactive theorem prover was used. The author takes full responsibility for every mathematical claim, every citation, any remaining error, and all decisions concerning dissemination.
+
+\clearpage
+\begin{thebibliography}{99}
+
+\bibitem{ALSSY04} M.~Aizenman, E.~H.~Lieb, R.~Seiringer, J.~P.~Solovej, and J.~Yngvason, Bose--Einstein quantum phase transition in an optical lattice model, \emph{Phys.\ Rev.\ A} \textbf{70} (2004), 023612. \url{https://doi.org/10.1103/PhysRevA.70.023612}.
+
+\bibitem{BLU15} C.~Benassi, B.~Lees, and D.~Ueltschi, Correlation inequalities for the quantum XY model, \emph{J.\ Stat.\ Phys.} \textbf{164} (2016), 1157--1166. arXiv:1510.03215v3.
+
+\bibitem{Cayla18} H.~Cayla, C.~Carcy, Q.~Bouton, R.~Chang, G.~Carleo, M.~Mancini, and D.~Cl\'ement, Single-atom-resolved probing of lattice gases in momentum space, \emph{Phys.\ Rev.\ A} \textbf{97} (2018), 061609(R). arXiv:1710.08392v2.
+
+\bibitem{Cayla20} H.~Cayla, S.~Butera, C.~Carcy, A.~Tenart, G.~Herc\'e, M.~Mancini, A.~Aspect, I.~Carusotto, and D.~Cl\'ement, Hanbury-Brown and Twiss bunching of phonons and of the quantum depletion in a strongly-interacting Bose gas, \emph{Phys.\ Rev.\ Lett.} \textbf{125} (2020), 165301. arXiv:2006.11792v1.
+
+\bibitem{DAmbrosio26} I.~D'Ambrosio, Bose--Einstein condensation implies static superfluidity in the Bose--Hubbard model, preprint, Hexagon 2612.05908v1 (December 2026), \url{https://hexagonmath.org/2612.05908v1}.
+
+\bibitem{DLS78} F.~J.~Dyson, E.~H.~Lieb, and B.~Simon, Phase transitions in quantum spin systems with isotropic and nonisotropic interactions, \emph{J.\ Stat.\ Phys.} \textbf{18} (1978), no.~4, 335--383. \url{https://doi.org/10.1007/BF01106729}.
+
+\bibitem{Eckner25} W.~J.~Eckner, T.~Lukin~Yelin, A.~Cao, A.~W.~Young, N.~Darkwah~Oppong, L.~Pollet, and A.~M.~Kaufman, Assembling a Bose--Hubbard superfluid from tweezer-controlled single atoms, arXiv:2512.24374v1 (2025).
+
+\bibitem{Goel26} D.~Goel, Bose--Einstein Condensation Proved in the 3D Bose--Hubbard Model at Low Filling and Temperature for Every On-Site Repulsion, preprint, Hexagon 2612.04104v2 (\url{https://hexagonmath.org/2612.04104v2}) / Zenodo v5 \url{https://doi.org/10.5281/zenodo.25550277} (December 2026).
+
+\bibitem{HLRU26} L.~Heeney, M.~Lis, K.~Ryan, and D.~Ueltschi, Geometric Correlation Inequalities for the Quantum XY and Dimer models, arXiv:2612.37706v1 (2026).
+
+\bibitem{KLS88} T.~Kennedy, E.~H.~Lieb, and B.~S.~Shastry, The XY model has long-range order for all spins and all dimensions greater than one, \emph{Phys.\ Rev.\ Lett.} \textbf{61} (1988), 2582--2584. \url{https://doi.org/10.1103/PhysRevLett.61.2582}.
+
+\bibitem{Misaki26} K.~Misaki, Ground-state Bose--Einstein condensation and optical Drude weight at all densities in the square-lattice hard-core Bose gas, preprint, Hexagon 2612.04243v2 (December 2026), \url{https://hexagonmath.org/2612.04243v2}.
+
+\bibitem{MS26} A.~Mishra and A.~Senthilkumar, Bose--Einstein condensation away from half filling, preprint, Zenodo \url{https://doi.org/10.5281/zenodo.25267559} (December 2026).
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, November 2026. \url{https://doi.org/10.5281/zenodo.24156239}.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+
+\end{thebibliography}
+
+\clearpage
+\section*{Notation}
+{\normalsize
+\renewcommand{\arraystretch}{1.10}
+\begin{longtable}{@{} >{\raggedright\arraybackslash}p{0.20\textwidth} >{\raggedright\arraybackslash}p{0.39\textwidth} @{\hspace{12pt}} >{\raggedright\arraybackslash}p{0.11\textwidth} @{\hspace{12pt}} >{\raggedright\arraybackslash}p{0.18\textwidth} @{}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Introduced} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Introduced} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+$\Lambda$, $L$, $V$ & Periodic simple cubic torus $(\Z/L\Z)^3$, side length $L\ge 3$, and volume $V=L^3$ & \cref{sec:intro} & \hyperref[nt:torus]{p.~\pageref*{nt:torus}} \\[5pt]
+$b_x$, $b_x^\dagger$, $n_x$, $Z_x$, $N$ & Hard-core annihilation, creation, number, spin $1-2n_x$, and total particle number & \cref{sec:intro} & \hyperref[nt:ops]{p.~\pageref*{nt:ops}} \\[5pt]
+$H_{\mathrm{phys}}$, $t$, $\mu$ & Physical hard-core Bose Hamiltonian, hopping amplitude $t>0$, and chemical potential & \cref{sec:intro} & (\ref*{eq:Hphys}), \hyperref[eq:Hphys]{p.~\pageref*{eq:Hphys}} \\[5pt]
+$T$, $\beta$, $\langle\cdot\rangle$ & Reduced temperature $k_B T_{\mathrm{phys}}/t$, inverse temperature $1/T$, and Gibbs (or ground) expectation & \cref{sec:intro} & \hyperref[nt:Tparams]{p.~\pageref*{nt:Tparams}} \\[5pt]
+$r_L$, $m_L$, $s$ & Finite-volume minority filling, zero-momentum occupation per site, and $(6-|\mu|/t)/12$ & \cref{sec:intro} & (\ref*{eq:rm_def}), \hyperref[eq:rm_def]{p.~\pageref*{eq:rm_def}} \\[5pt]
+$r$, $m$ & Subsequential thermodynamic limits of $r_L$ (or $\rho$) and $m_L$ & \cref{sec:intro} & \hyperref[thm:main]{p.~\pageref*{thm:main}} \\[5pt]
+$n_L$, $q$, $m_{\mathrm{loc}}$ & Canonical particle count, limiting filling $n_L/V\to q$, and pointwise limit $\lim_{|x|\to\infty}\lim_{L\to\infty}\langle b_0^\dagger b_x\rangle_{n_L,T}$ & \cref{sec:intro} & \hyperref[thm:canonical]{p.~\pageref*{thm:canonical}} \\[5pt]
+$H$, $H_0$, $u$, $\rho$ & Conjugated hopping-unit Hamiltonian $H_0+uN$, reduced field $u=|\mu|/t$, and minority density $\langle n_0\rangle\le 1/2$ & \cref{sec:var} & \hyperref[nt:reduced]{p.~\pageref*{nt:reduced}} \\[5pt]
+$G$, $D$, $z$, $E$ & Nearest-neighbor hop $\langle b_0^\dagger b_{e_1}\rangle$, imbalance $1-2\rho$, correlation $\langle Z_0 Z_{e_1}\rangle$, and kinetic deficit $\rho-G$ & \cref{sec:var} & (\ref*{eq:GDz}), \hyperref[eq:GDz]{p.~\pageref*{eq:GDz}} \\[5pt]
+$S(R)$, $S$ & Von Neumann entropy $-\Tr(R\log R)$ and Gibbs-state entropy & \cref{sec:var} & \hyperref[nt:entropy]{p.~\pageref*{nt:entropy}} \\[5pt]
+$B_p$, $a_p$, $c_p$ & Momentum annihilation operator, mode occupation $\langle B_p^\dagger B_p\rangle$, and $\langle B_p B_p^\dagger\rangle=a_p+D$ & \cref{sec:var} & \hyperref[nt:fourier]{p.~\pageref*{nt:fourier}} \\[5pt]
+$\gamma_p$, $w_p$, $\epsilon_p$ & Average cosine dispersion, sine-squared current weight, and free kinetic energy $6(1-\gamma_p)$ & \cref{sec:var} & \hyperref[nt:gamw]{p.~\pageref*{nt:gamw}} \\[5pt]
+$\overline{F}$, $\int F$ & Normalized finite-volume momentum average and normalized torus integral over $[-\pi,\pi]^3$ & \cref{sec:var} & \hyperref[nt:gamw]{p.~\pageref*{nt:gamw}} \\[5pt]
+$g$, $\theta$, $T_{\mathrm{free}}$ & Subsequential limit of $G$, auxiliary free-boson temperature, and truncated Fock-space kinetic operator & \cref{sec:var} & \hyperref[lem:entropy]{p.~\pageref*{lem:entropy}} \\[5pt]
+$G_0$ & Mean-field hopping benchmark $r(1-r)$ & \cref{sec:var} & \hyperref[nt:G0]{p.~\pageref*{nt:G0}} \\[5pt]
+$e,c,d',f$ & Two-copy orthonormal rung basis ($|00\rangle$, symmetric/antisymmetric singles, $|11\rangle$) & \cref{sec:folds} & (\ref*{eq:rung}), \hyperref[eq:rung]{p.~\pageref*{eq:rung}} \\[5pt]
+$P_j$, $P_c$, $P_{d'}$ & Entrywise nonnegative rung ladder operators $|e\rangle\langle j|+|j\rangle\langle f|$ ($j\in\{c,d'\}$) & \cref{sec:folds} & \hyperref[nt:Pj]{p.~\pageref*{nt:Pj}} \\[5pt]
+$I$ & Folded rung modulus operator $i(b_1^\dagger b_2-b_2^\dagger b_1)=|c\rangle\langle d'|+|d'\rangle\langle c|$ & \cref{sec:folds} & \hyperref[nt:Ifold]{p.~\pageref*{nt:Ifold}} \\[5pt]
+$J$ & Half-torus slice count $\lfloor L/2\rfloor$ in spatial reflection (Section~\ref*{sec:folds}) & \cref{sec:folds} & \hyperref[nt:Jfold]{p.~\pageref*{nt:Jfold}} \\[5pt]
+$C(y)$ & Spatial off-diagonal two-point correlation $\langle b_0^\dagger b_y\rangle$ (Section~\ref*{sec:folds}) & \cref{sec:folds} & \hyperref[nt:Cx]{p.~\pageref*{nt:Cx}} \\[5pt]
+$M_p$ & Double commutator expectation $\langle[B_p^\dagger,[H,B_p]]\rangle=12G+uD-6\gamma_p z$ & \cref{sec:current} & (\ref*{eq:Mp}), \hyperref[eq:Mp]{p.~\pageref*{eq:Mp}} \\[5pt]
+$K_{\mathrm{tw}}(\alpha)$, $J_i$ & Phase-twisted folded two-copy Hamiltonian (Section~\ref*{sec:current}) and negative derivative $-K_{\mathrm{tw}}'(0)$ in direction $i$ & \cref{sec:current} & \hyperref[nt:Ji]{p.~\pageref*{nt:Ji}} \\[5pt]
+$F_p(v)$ & Imaginary-time correlator $\langle B_p(v)B_p^\dagger\rangle$ & \cref{sec:current} & \hyperref[nt:Fp]{p.~\pageref*{nt:Fp}} \\[5pt]
+$\mathcal{Z}$, $\alpha_{jk}$, $\omega_{jk}$ & Partition function $\Tr e^{-\beta H}$, spectral weights, and transition frequencies $E_k-E_j$ & \cref{sec:current} & \hyperref[nt:Zpart]{p.~\pageref*{nt:Zpart}} \\[5pt]
+$e_+$, $e_-$ & Endpoint slopes $-F'(0)$ and $F'(\beta)$ of $F_p(v)$ & \cref{sec:current} & \hyperref[nt:epm]{p.~\pageref*{nt:epm}} \\[5pt]
+$h$, $f_p$, $I(h)$, $K(h)$, $I_L$, $K_L$ & Cap width $h\in(0,1]$, cutoff $(\gamma_p-1+h)_+$, cubic torus integrals (Section~\ref*{sec:cert}), and finite-volume sums & \cref{sec:cert} & \hyperref[nt:fIK]{p.~\pageref*{nt:fIK}} \\[5pt]
+$\lambda$, $M_*$ & Dual multiplier $\lambda>0$ (Section~\ref*{sec:cert}) and uniform cap upper bound on $M_p$ & \cref{sec:cert} & \hyperref[lem:dual]{p.~\pageref*{lem:dual}} \\[5pt]
+$\Phi(b)$ & Dual envelope supremum $\sup_{x\ge 0}(fx-\lambda w x^3/(M_*+bx))$ & \cref{sec:cert} & \hyperref[nt:Phib]{p.~\pageref*{nt:Phib}} \\[5pt]
+$Z_*$ & Folded covariance lower bound $D^2-4G^2$ & \cref{sec:cert} & \hyperref[nt:Zstar]{p.~\pageref*{nt:Zstar}} \\[5pt]
+$A$, $Z_0$, $B(r,h)$ & Hopping ratio $\max(1,g/G_0)$, limiting bound $(1-2r)^2-4G_0^2$, and cap coefficient (Section~\ref*{sec:cert}) & \cref{sec:cert} & (\ref*{eq:AB_def}), \hyperref[eq:AB_def]{p.~\pageref*{eq:AB_def}} \\[5pt]
+$N_c$, $Q$ & Integer certificate grid $N_c=256$ and scale $Q=10^6$ & \cref{sec:cert} & \hyperref[nt:NcQ]{p.~\pageref*{nt:NcQ}} \\[5pt]
+$x_j$, $C_j$, $W_j$ & Grid left endpoint $3.1415926\,j/N_c$ and rational upper/lower bounds on $\cos$ and $\sin^2$ & \cref{sec:cert} & \hyperref[nt:xj]{p.~\pageref*{nt:xj}} \\[5pt]
+$w_0$, $g_0$, $j_f$ & Cell triple integer bounds on $w$, $\gamma_+$, and $f$ & \cref{sec:cert} & \hyperref[nt:w0g0]{p.~\pageref*{nt:w0g0}} \\[5pt]
+$U_k$ & Exact rational upper bound on $I(k/40)$ from the $256^3$-cell sum & \cref{sec:cert} & \hyperref[nt:Uk]{p.~\pageref*{nt:Uk}} \\[5pt]
+$P$, $C$, $M_0$, $\lambda$ & Closing shorthand $r(h-r)$, $3G_0/4$, $6rB(r,h)$, and chosen multiplier $0.915P/(3C)$ (Section~\ref*{sec:proof_main}) & \cref{sec:proof_main} & \hyperref[nt:PM0C]{p.~\pageref*{nt:PM0C}} \\[5pt]
+$\tilde{a}_p$ & Truncated nonzero-$w$ occupation array $\min(a_p,R)$ & \cref{sec:proof_main} & \hyperref[nt:tildea]{p.~\pageref*{nt:tildea}} \\[5pt]
+$X_x$, $Y_x$, $X$, $Q$, $d$, $R_1$, $R_2$ & Pauli operators, averaged order parameter $X$, $1+X$, $\langle Q^2\rangle$, and quasiaverage trial states & \cref{sec:proof_main} & \hyperref[nt:XQR1]{p.~\pageref*{nt:XQR1}} \\[5pt]
+$c_0$ & Zero-field quasiaverage lower bound $c_0=0.003$ (Section~\ref*{sec:proof_main}) & \cref{sec:proof_main} & \hyperref[nt:c_resp]{p.~\pageref*{nt:c_resp}} \\[5pt]
+$F_L(u)$ & Minimal finite-volume free energy per site at field $u$ & \cref{sec:proof_main} & \hyperref[nt:FLu]{p.~\pageref*{nt:FLu}} \\[5pt]
+$\nu$, $\widehat{\nu}(p)$ & Spatial probability weights on $\Lambda$ and Fourier transform in variance bound (\ref*{eq:var_nu}) & \cref{sec:analytic} & (\ref*{eq:var_nu}), \hyperref[eq:var_nu]{p.~\pageref*{eq:var_nu}} \\[5pt]
+$\eta$, $h$, $\lambda$ & Dilute-limit parameter $\eta\in(0,1)$ and scaling choices $\eta r^{2/3}$, $h^2 r^{-2/3}$ (Section~\ref*{sec:analytic}) & \cref{sec:analytic} & \hyperref[nt:eta_dil]{p.~\pageref*{nt:eta_dil}} \\[5pt]
+$H_n$, $Z_n$, $E_n$ & Canonical sector Hamiltonian, partition function, and ground-state energy at $n$ particles & \cref{sec:convexity} & \hyperref[nt:HnZnEn]{p.~\pageref*{nt:HnZnEn}} \\[5pt]
+$Q_j$, $\sigma(\omega)$, $\mathcal{F}(\omega)$, $f(u)$ & Cubic box $[0,j)^d\cap\Z^d$, specific entropy, specific free energy $e-T\sigma$, and minimum free energy & \cref{sec:eqstates} & \hyperref[nt:eqface]{p.~\pageref*{nt:eqface}} \\[5pt]
+$A_j$ & Spatial average of translates of local operator $A$ inside $Q_j$ & \cref{sec:eqstates} & (\ref*{eq:avg16}), \hyperref[eq:avg16]{p.~\pageref*{eq:avg16}} \\[5pt]
+$D_\pm$, $p_\pm$, $R_\pm$ & Gentle two-outcome measurement operators, probabilities, and post-measurement states & \cref{sec:eqstates} & \hyperref[nt:Dpm]{p.~\pageref*{nt:Dpm}} \\[5pt]
+$W$, $K_0$, $E_{\alpha\alpha'}$, $B_{\alpha\alpha'}$, $K_\delta$ & Packed cube, negative Hamiltonian $-H$, matrix unit $|\alpha\rangle\langle\alpha'|$, modulus $E_{\alpha\alpha'}+E_{\alpha\alpha'}^\dagger$, and perturbed Hamiltonian (Section~\ref*{sec:sign}) & \cref{sec:sign} & \hyperref[nt:Ksign]{p.~\pageref*{nt:Ksign}} \\[5pt]
+$\tau$, $K_W$, $D_W$ & Imaginary-time step, internal cube Hamiltonian, and crossing-bond norm bound & \cref{sec:sign} & \hyperref[nt:KW]{p.~\pageref*{nt:KW}} \\[5pt]
+$c_{\mathrm{sv}}$ & Product of inserted operator norms in singular-value bound (Section~\ref*{sec:sign}) & \cref{sec:sign} & \hyperref[nt:csign]{p.~\pageref*{nt:csign}} \\[5pt]
+$\omega_1,\omega_2$, $O$ & Single-copy equilibrium minimizers and number-preserving real occupation matrix unit & \cref{sec:sign} & \hyperref[nt:omega12]{p.~\pageref*{nt:omega12}} \\[5pt]
+$u_k$ & Convergent sequence of chemical potential fields in $C^1$ proof & \cref{sec:sign} & \hyperref[nt:uk]{p.~\pageref*{nt:uk}} \\[5pt]
+$F_{\ell,a}(u)$, $p_a$ & Sector canonical free energy and tuned Gibbs sector probabilities & \cref{sec:canonical_proof} & (\ref*{eq:can19}), \hyperref[eq:can19]{p.~\pageref*{eq:can19}} \\[5pt]
+$\varepsilon$, $J_{\mathrm{pack}}$ & Buffer volume fraction and packed cube count $\lfloor(1-\varepsilon)\lfloor L/\ell\rfloor^3\rfloor$ (Section~\ref*{sec:canonical_proof}) & \cref{sec:canonical_proof} & \hyperref[nt:epsJ]{p.~\pageref*{nt:epsJ}} \\[5pt]
+$M_j$ & Observation-cube condensate average over pairs $x,y\in Q_j$ & \cref{sec:canonical_proof} & \hyperref[nt:Mj]{p.~\pageref*{nt:Mj}} \\[5pt]
+$q_i$, $P_L$, $\sigma_i$, $A$, $\xi$ & Reduced momentum $k_i/k_a$, 3D window fraction, resolution rms, coherent amplitude, and correlation length & \cref{sec:optical_protocol} & \hyperref[nt:optq]{p.~\pageref*{nt:optq}} \\[5pt]
+$\sinc$ & Normalized cardinal sine $\sin(\pi x)/(\pi x)$ & \cref{sec:optical_protocol} & \hyperref[nt:sinc]{p.~\pageref*{nt:sinc}} \\
+\end{longtable}
+}
+
+\end{document}
