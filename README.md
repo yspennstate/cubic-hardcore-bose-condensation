@@ -8,7 +8,7 @@ We prove off-diagonal long-range order across the entire non-saturated uniform c
 
 - `tex/main.tex` and `tex/main.pdf`: complete manuscript with linked Table of Notation and figures (`tex/figures/`).
 - `code/certificate.py` and `code/certificate.txt`: self-contained exact integer-arithmetic certificate for Lemma 5.2 (zero floating-point quadrature).
-- `code/verify_certificate_independent.py` and `code/independent_cert_summary.json`: independent second exact-arithmetic cross-check using directed Decimal/integer bounds and symmetry-reduced summation.
+- `code/verify_certificate_independent.py`: independent second exact-arithmetic cross-check using directed Decimal/integer bounds and symmetry-reduced summation; running it writes `code/independent_cert_summary.json`.
 - `code/make_figures.py` and `code/verification_summary.json`: diagnostic finite-box moment test, 3x3 periodic square trace verification, and 4He* optical-lattice time-of-flight forecasts.
 
 ## Reproducibility
