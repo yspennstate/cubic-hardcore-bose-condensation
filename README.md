@@ -1,5 +1,7 @@
 # Bose--Einstein condensation and neutral equilibrium uniqueness in the simple cubic hard-core Bose gas in a uniform field
 
+Paper: [main.pdf](tex/main.pdf)
+
 Zenodo: [doi:10.5281/zenodo.25616702](https://doi.org/10.5281/zenodo.25616702) (all versions).
 
 Does the nearest-neighbor hard-core Bose gas on the three-dimensional simple cubic lattice exhibit Bose--Einstein condensation (off-diagonal long-range order) away from half filling at positive temperature, in both the grand canonical and canonical ensembles?
